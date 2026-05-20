@@ -1,0 +1,3655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marble Hall Tile and Decor - Products</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Custom styles for product detail view */
+        .product-detail-container {
+            display: none;
+        }
+        
+        .product-grid-container {
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-detail-active {
+            display: block;
+        }
+        
+        .product-grid-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Category Filter Styles */
+        .category-filter-active {
+            background-color: #3b82f6 !important;
+            color: white !important;
+            border-color: #3b82f6 !important;
+        }
+        
+        .category-filter-active .category-icon {
+            color: white !important;
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-products-title {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .category-products-title h2 {
+            display: inline-block;
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .category-products-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            border-radius: 2px;
+        }
+        
+        .back-to-categories {
+            background: linear-gradient(to right, #10b981, #059669);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-to-categories:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(to right, #0da271, #047857);
+        }
+        
+        /* Back button styling */
+        .back-to-products {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-to-products:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(to right, #2563eb, #1e40af);
+        }
+        
+        /* Product detail styling */
+        .product-detail-image {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .add-to-cart-btn {
+            background: linear-gradient(to right, #10b981, #059669);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: linear-gradient(to right, #0da271, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .quick-view-btn {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .quick-view-btn {
+            opacity: 1;
+        }
+        
+        /* Hide class */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Cart Styles */
+        #cart-sidebar {
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item:hover {
+            background-color: #f8fafc;
+        }
+        
+.cart-item {
+  transition: all 0.2s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.quantity-controls button {
+  transition: all 0.2s ease;
+}
+
+.quantity-controls button:hover {
+  background-color: #f3f4f6;
+}
+
+.quick-add-btn {
+  transition: all 0.2s ease;
+}
+
+.quick-add-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Make sure the cart sidebar has proper scrolling */
+#cart-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Custom scrollbar for cart items */
+#cart-items::-webkit-scrollbar {
+  width: 6px;
+}
+
+#cart-items::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#cart-items::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+#cart-items::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+        
+        /* Notification animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .notification {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        /* Prevent body scroll when cart is open */
+        body.cart-open {
+            overflow: hidden;
+        }
+        
+        /* Cart icon animation */
+        .cart-animation {
+            animation: cartBounce 0.5s ease;
+        }
+        
+        @keyframes cartBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        /* better calculation */
+        
+    </style>
+</head>
+<body>
+  <!-- Header with Cart Icon -->
+  <header class="bg-blue py-6 shadow sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center">
+        <!-- Page Name -->
+        <h1 class="text-3xl font-bold text--800">
+          Marble Hall Tile and Decor
+        </h1>
+
+        <!-- Navigation Container -->
+        <nav class="flex items-center space-x-8">
+          <ul class="flex space-x-8 text-lg font-medium">
+            <li><a href="Home.html" class="text-White-700 hover:text-blue-600 transition-colors">Home</a></li>
+            <li><a href="Product.html" class="text-White-700 hover:text-blue-600 transition-colors">Product</a></li>
+            <li><a href="Service.html" class="text-White-700 hover:text-blue-600 transition-colors">Service</a></li>
+            <li><a href="Contact.html" class="text-White-700 hover:text-blue-600 transition-colors">Contact</a></li>
+          </ul>
+          
+          <!-- Cart Icon -->
+          <div class="relative">
+            <button onclick="toggleCart()" class="bg-primary text-white p-3 rounded-full hover:bg-primary/90 transition-all relative">
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-shopping-cart-line"></i>
+              </div>
+              <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">0</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cart Sidebar -->
+<div id="cart-sidebar" class="fixed top-0 right-0 w-96 h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+  <div class="h-full flex flex-col">
+    <!-- Cart Header -->
+    <div class="p-6 border-b border-gray-200">
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-900">Shopping Cart</h2>
+        <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+          <i class="ri-close-line text-2xl"></i>
+        </button>
+      </div>
+      <p id="cart-summary" class="text-gray-600 mt-2">0 items</p>
+    </div>
+    
+    <!-- Cart Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+      <!-- Cart items will be dynamically inserted here -->
+      <div id="empty-cart-message" class="text-center py-12">
+        <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+          <i class="ri-shopping-cart-line text-4xl text-gray-400"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-700 mb-2">Your cart is empty</h3>
+        <p class="text-gray-500">Add some products to get started!</p>
+      </div>
+    </div>
+    
+    <!-- Cart Footer -->
+    <div class="border-t border-gray-200 p-6 bg-gray-50">
+      <div class="space-y-4">
+        <div class="flex justify-between text-lg">
+          <span class="font-semibold">Subtotal:</span>
+          <span id="cart-subtotal" class="font-bold">R0.00</span>
+        </div>
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>Shipping:</span>
+          <span id="cart-shipping">Calculated at checkout</span>
+        </div>
+        <div class="flex justify-between text-lg font-bold border-t border-gray-300 pt-4">
+          <span>Total:</span>
+          <span id="cart-total">R0.00</span>
+        </div>
+        
+        <div class="space-y-3 mt-6">
+          <button onclick="proceedToCheckout()" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-all">
+            Proceed to Checkout
+          </button>
+          <button onclick="toggleCart()" class="w-full border border-gray-300 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Cart Overlay -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="toggleCart()"></div>
+
+  <!-- Back to Products Button (Hidden by default) -->
+  <div class="container mx-auto px-4 mt-6 hidden" id="backButtonContainer">
+    <div class="back-to-products" onclick="showProductGrid()">
+      <i class="ri-arrow-left-line"></i> Back to All Products
+    </div>
+  </div>
+
+  <!-- Back to Categories Button (Hidden by default) -->
+  <div class="container mx-auto px-4 mt-6 hidden" id="backToCategoriesContainer">
+    <div class="back-to-categories" onclick="showAllCategories()">
+      <i class="ri-arrow-left-line"></i> Back to All Categories
+    </div>
+  </div>
+
+  <!-- Category Products Title (Hidden by default) -->
+  <div class="category-products-title hidden" id="categoryProductsTitle">
+    <!-- Dynamic category title will be inserted here -->
+  </div>
+
+  <!-- Product Detail View Container -->
+  <div id="productDetailContainer" class="product-detail-container">
+    <!-- Dynamic content will be inserted here by JavaScript -->
+  </div>
+
+  <!-- Category Products Container (Hidden by default) -->
+  <div id="categoryProductsContainer" class="hidden">
+    <!-- Dynamic category products will be inserted here -->
+  </div>
+
+  <!-- Main Product Grid (Visible by default) -->
+  <div id="productGridContainer" class="product-grid-container">
+    <!-- Product Categories Section -->
+    <section class="py-16 bg-gray-50" id="categoriesSection">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Explore Our Categories</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">Browse through our carefully curated collection of premium tiles and essentials to find the perfect match for your space.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Floor Tiles Category -->
+                <div class="category-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                     onclick="showCategoryProducts('floor-tiles')"
+                     data-category="floor-tiles">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Modern%20floor%20tiles%20in%20a%20living%20room%20setting%2C%20natural%20light%2C%20minimalist%20design%2C%20neutral%20colors%20with%20subtle%20patterns%2C%20high-quality%20ceramic%20tiles%20with%20elegant%20finish%2C%20professional%20interior%20photography%20with%20soft%20shadows&width=600&height=400&seq=2&orientation=landscape" alt="Floor Tiles" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                <i class="ri-home-4-line text-blue-600 category-icon"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Floor Tiles</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Durable and stylish floor tiles for every room in your home.</p>
+                        <div class="text-primary font-medium flex items-center">
+                            Explore Collection
+                            <div class="w-5 h-5 flex items-center justify-center ml-2">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wall Tiles Category -->
+                <div class="category-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                     onclick="showCategoryProducts('wall-tiles')"
+                     data-category="wall-tiles">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Contemporary%20wall%20tiles%20in%20a%20modern%20bathroom%20or%20kitchen%2C%20geometric%20patterns%2C%20subway%20tile%20arrangement%2C%20neutral%20palette%20with%20accent%20colors%2C%20clean%20lines%2C%20professional%20interior%20photography%20with%20soft%20lighting%2C%20high-end%20ceramic%20finish&width=600&height=400&seq=3&orientation=landscape" alt="Wall Tiles" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                <i class="ri-wallpaper-line text-purple-600 category-icon"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Wall Tiles</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Elevate your walls with our premium collection of wall tiles.</p>
+                        <div class="text-primary font-medium flex items-center">
+                            Explore Collection
+                            <div class="w-5 h-5 flex items-center justify-center ml-2">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bathroom Tiles Category -->
+                <div class="category-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                     onclick="showCategoryProducts('bathroom-tiles')"
+                     data-category="bathroom-tiles">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Luxury%20bathroom%20tiles%2C%20modern%20shower%20area%20with%20premium%20ceramic%20tiles%2C%20elegant%20patterns%2C%20water-resistant%20materials%2C%20neutral%20colors%20with%20blue%20accents%2C%20professional%20interior%20photography%20with%20soft%20lighting%2C%20high-end%20finish&width=600&height=400&seq=4&orientation=landscape" alt="Bathroom Tiles" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center mr-3">
+                                <i class="ri-shower-line text-teal-600 category-icon"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Bathroom Tiles</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Waterproof and elegant tiles perfect for your bathroom space.</p>
+                        <div class="text-primary font-medium flex items-center">
+                            Explore Collection
+                            <div class="w-5 h-5 flex items-center justify-center ml-2">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kitchen Tiles Category -->
+                <div class="category-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                     onclick="showCategoryProducts('kitchen-tiles')"
+                     data-category="kitchen-tiles">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Modern%20kitchen%20backsplash%20with%20premium%20ceramic%20tiles%2C%20elegant%20patterns%2C%20neutral%20colors%20with%20subtle%20accents%2C%20clean%20lines%2C%20professional%20interior%20photography%20with%20natural%20lighting%2C%20high-end%20finish%2C%20contemporary%20kitchen%20design&width=600&height=400&seq=5&orientation=landscape" alt="Kitchen Tiles" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center mr-3">
+                                <i class="ri-knife-line text-orange-600 category-icon"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Kitchen Tiles</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Heat-resistant and easy-to-clean tiles for your kitchen space.</p>
+                        <div class="text-primary font-medium flex items-center">
+                            Explore Collection
+                            <div class="w-5 h-5 flex items-center justify-center ml-2">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Outdoor Tiles Category -->
+                <div class="category-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                     onclick="showCategoryProducts('outdoor-tiles')"
+                     data-category="outdoor-tiles">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Outdoor%20patio%20with%20premium%20ceramic%20tiles%2C%20weather-resistant%20materials%2C%20natural%20stone%20appearance%2C%20elegant%20patterns%2C%20neutral%20earth%20tones%2C%20professional%20exterior%20photography%20with%20natural%20lighting%2C%20high-end%20finish%2C%20modern%20outdoor%20living%20space&width=600&height=400&seq=6&orientation=landscape" alt="Outdoor Tiles" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                <i class="ri-home-outdoor-line text-green-600 category-icon"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Outdoor Tiles</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Weather-resistant tiles designed for outdoor spaces and patios.</p>
+                        <div class="text-primary font-medium flex items-center">
+                            Explore Collection
+                            <div class="w-5 h-5 flex items-center justify-center ml-2">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tile Accessories Category -->
+                <div class="category-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                     onclick="showCategoryProducts('tile-accessories')"
+                     data-category="tile-accessories">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Tile%20accessories%20and%20installation%20tools%2C%20grout%2C%20adhesives%2C%20spacers%2C%20leveling%20systems%2C%20cleaning%20supplies%2C%20professional%20product%20photography%20on%20clean%20white%20background%2C%20organized%20display%20of%20tile%20essentials&width=600&height=400&seq=7&orientation=landscape" alt="Tile Accessories" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center mr-3">
+                                <i class="ri-tools-line text-red-600 category-icon"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Tile Accessories</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Essential accessories for perfect tile installation and maintenance.</p>
+                        <div class="text-primary font-medium flex items-center">
+                            Explore Collection
+                            <div class="w-5 h-5 flex items-center justify-center ml-2">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>   
+
+    <!-- Featured Products Section -->
+    <section class="py-16" id="featuredProducts">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Products</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">Our most popular tiles and essentials, handpicked for exceptional quality and design.</p>
+            </div>
+
+            <!-- Products Grid with data attributes for product details -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product1')"
+                     data-product-id="product1">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Ceramic Tiles/download (1).jpeg" alt="Carrara Marble Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Valencia Bevelled White - 600x600mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R259 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product1', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product2')"
+                     data-product-id="product2">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/marble Tiles/images (1).jpeg" alt="Hexagon Mosaic Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Marble Elegance White - 600x600mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R420 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product2', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product3')"
+                     data-product-id="product3">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Mosaic Tiles/1.jpeg" alt="Oak Wood-Look Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Rustico Grey Blend Mosaic - 300x300mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R340 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product3', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product4')"
+                     data-product-id="product4">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Mosaic Tiles/10.jpeg" alt="Subway Wall Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Rustico Grey Blend Mosaic - 300x300mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R340 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product4', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8" id="additional-products-grid">
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product5')"
+                     data-product-id="product5">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Porcelain Tiles/download (2).jpeg" alt="Carrara Marble Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Kilimanjaro Umgazi Smoke - 420x635mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R259 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product5', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product6')"
+                     data-product-id="product6">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Ceramic Tiles/download (3).jpeg" alt="Hexagon Mosaic Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Valencia Bevelled White-200x100mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R259 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product6', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product7')"
+                     data-product-id="product7">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Mosaic Tiles/11.jpeg" alt="Oak Wood-Look Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Rustico Grey Blend Mosaic-300x300mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R340 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product7', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                     onclick="showProductDetail('product8')"
+                     data-product-id="product8">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Porcelain Tiles/download (3).jpeg" alt="Subway Wall Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Kilimanjaro Umgazi Smoke-420x635mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90/m²</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R259 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product8', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden additional products -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer hidden"
+                     onclick="showProductDetail('product9')"
+                     data-product-id="product9">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="img/Tiles/Ceramic Tiles/download (4).jpeg" alt="Modern Geometric Tiles" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                            <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Valencia Bevelled White-500x500mm</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">R259.90 / m</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-gray-900">R259 per box</span>
+                            <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                    onclick="event.stopPropagation(); addToCart('product9', 1)">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-shopping-cart-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue with other hidden products... -->
+            </div>
+
+            <!-- View All Products Button -->
+            <div class="text-center mt-10">
+                <button id="view-all-btn" class="bg-white border border-gray-300 text-gray-800 px-8 py-3 font-semibold rounded-button hover:bg-gray-50 transition-all whitespace-nowrap">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tile Essentials Section -->
+    <section class="py-16 bg-gray-50" id="tileEssentials">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tile Installation Essentials</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">Everything you need for a perfect tile installation, from adhesives to tools and maintenance products.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Cement & Grout Section -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6"> Cement & Grout</h3>
+                    <div class="space-y-4">
+                        <!-- Tile Cement 1 -->
+                        <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('cement1')"
+                             data-product-id="cement1">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Cement/download (1).jpeg" alt="Premium Tile Adhesive" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Afrisam All Purpose Cement 20Kg</h4>
+                                    <p class="text-gray-600 text-sm">High-strength formula for all tile types</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R109.00</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('cement1', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                         <!-- Tile Cement 2 -->
+                        <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('cement2')"
+                             data-product-id="cement2">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Cement/download (2).jpeg" alt="Premium Tile Adhesive" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Afrisam All Purpose Cement 20Kg</h4>
+                                    <p class="text-gray-600 text-sm">High-strength formula for all tile types</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R129.99</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('cement2', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Waterproof Grout -->
+                        <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('grout1')"
+                             data-product-id="grout1">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Grout/white.jpeg" alt="Waterproof Grout" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Tile Magic-Tile On Tile-5kg Light Grey Grout</h4>
+                                    <p class="text-gray-600 text-sm">Stain-resistant formula for wet areas</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R59.90 </span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('grout1', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                         <!-- Waterproof Grout -->
+                        <div class="product-card flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('grout2')"
+                             data-product-id="grout2">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Grout/1.webp" alt="Grout" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Tile Magic-Tile On Tile-5Kg White Grout</h4>
+                                    <p class="text-gray-600 text-sm">Chemical-resistant for kitchens & bathrooms</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R59.90</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('grout2', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Maintenance Section -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">Tools & Maintenance</h3>
+                    <div class="space-y-4">
+                        <!-- Tile Cutter -->
+                        <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('tool1')"
+                             data-product-id="tool1">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Tools/tile cutter.webp" alt="Tile Cutter" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Falcon Tile Nipper FTTO018</h4>
+                                    <p class="text-gray-600 text-sm">Precision cutting for all tile types</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R159.99</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('tool1', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Spreader 1 -->
+                        <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('tool3')"
+                             data-product-id="tool3">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Tools/Grout Fill.webp" alt="Leveling System" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Falcon Tiling FTTO0065 Plastic Floor Applicator</h4>
+                                    <p class="text-gray-600 text-sm">For perfectly level tile installation</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R29.99</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('tool3', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                         <!-- Spreader 2 -->
+                        <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('tool4')"
+                             data-product-id="tool4">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Tools/Grout fill 2.webp" alt="Leveling System" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Falcon Floor Trowel Steel</h4>
+                                    <p class="text-gray-600 text-sm">For perfectly level tile installation</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R79.99</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('tool4', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Knee pads -->
+                        <div class="product-card flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded"
+                             onclick="showProductDetail('tool2')"
+                             data-product-id="tool2">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                                    <img src="img/Tools/knee caps.jpeg" alt="Tile Cleaner" class="w-12 h-12 object-contain">
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-900 font-medium">Falcon Knee Pads</h4>
+                                    <p class="text-gray-600 text-sm"></p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-gray-900 font-semibold">R149.99</span>
+                                <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                                        onclick="event.stopPropagation(); addToCart('tool2', 1)">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-shopping-cart-line"></i>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View More Button -->
+            <div class="text-center mt-10">
+                <button id="view-all-essentials-btn" class="bg-white border border-gray-300 text-gray-800 px-8 py-3 font-semibold rounded-button hover:bg-gray-50 transition-all whitespace-nowrap">
+                    View All Essentials
+                </button>
+            </div>
+
+            <!-- Additional Essentials Section (Hidden Initially) -->
+            <div id="more-essentials" class="hidden mt-12">
+                <!-- Additional essentials content will be loaded here -->
+            </div>
+        </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white pt-16 pb-8">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <!-- Column 1 -->
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Marble Hall Tile and Decor</h2>
+        <p class="text-gray-400 mb-6">
+          Premium tiles and essentials for your dream space. Quality products, expert advice, and exceptional service.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-500 transition-colors">
+            <i class="ri-facebook-fill text-white"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-500 transition-colors">
+            <i class="ri-instagram-line text-white"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-500 transition-colors">
+            <i class="ri-pinterest-line text-white"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-700 transition-colors">
+            <i class="ri-youtube-line text-white"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+        <ul class="space-y-3">
+          <li><a href="Home.html" class="text-gray-400 hover:text-white">Home</a></li>
+          <li><a href="Product.html" class="text-gray-400 hover:text-white">Product</a></li>
+          <li><a href="Service.html" class="text-gray-400 hover:text-white">Service</a></li>
+          <li><a href="Contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div>
+        <h3 class="text-lg font-semibold mb-6">Contact Us</h3>
+        <ul class="space-y-4 text-gray-400">
+          <li class="flex"><i class="ri-map-pin-line mr-3"></i>Marble Hall, Limpopo</li>
+          <li class="flex"><i class="ri-phone-line mr-3"></i>012 345 6789</li>
+          <li class="flex"><i class="ri-mail-line mr-3"></i>info@marblehalltiledecor.co.za</li>
+          <li class="flex"><i class="ri-time-line mr-3"></i>Mon-Sat: 8:00 AM - 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-gray-800 pt-8 mt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+        <p class="mb-4 md:mb-0">© 2025 Marble Hall Tile and Decor. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Service</a>
+          <a href="#" class="hover:text-white">Shipping Policy</a>
+          <a href="#" class="hover:text-white">Returns & Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Product database - with all products
+    const productDatabase = {
+      'product1': {
+        id: 'product1',
+        name: 'Valencia Bevelled White - 600x600mm',
+        category: 'floor-tiles',
+        subcategory: 'Ceramic Tiles',
+        price: 'R259 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/Ceramic Tiles/download (1).jpeg',
+        stock: 'In Stock',
+        description: 'Premium ceramic tiles with a beautiful beveled edge design. Perfect for creating an elegant and modern look in any living space.',
+        features: [
+          'High-gloss finish for easy cleaning',
+          'Scratch and stain resistant',
+          'Suitable for indoor floor and wall applications',
+          'Low water absorption rate',
+          'Available in multiple sizes'
+        ],
+        specifications: {
+          'Material': 'Premium Ceramic',
+          'Size': '600x600mm',
+          'Thickness': '9mm',
+          'Coverage': '1.44m² per box',
+          'Box Quantity': '4 tiles per box',
+          'Weight': '18kg per box'
+        },
+        usage: 'Ideal for living rooms, bedrooms, hallways, and commercial spaces.'
+      },
+      'product2': {
+        id: 'product2',
+        name: 'Marble Elegance White - 600x600mm',
+        category: 'wall-tiles',
+        subcategory: 'Marble Tiles',
+        price: 'R420 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/marble Tiles/images (1).jpeg',
+        stock: 'In Stock',
+        description: 'Luxurious marble-effect tiles that combine beauty with durability. These tiles mimic the look of natural marble without the maintenance.',
+        features: [
+          'Realistic marble veining pattern',
+          'Polished finish for a glossy look',
+          'High wear resistance',
+          'Perfect for floors and feature walls',
+          'Easy to clean and maintain'
+        ],
+        specifications: {
+          'Material': 'Porcelain',
+          'Size': '600x600mm',
+          'Thickness': '10mm',
+          'Coverage': '1.44m² per box',
+          'Box Quantity': '4 tiles per box',
+          'Weight': '22kg per box'
+        },
+        usage: 'Suitable for bathrooms, kitchens, living areas, and commercial lobbies.'
+      },
+      'product3': {
+        id: 'product3',
+        name: 'Rustico Grey Blend Mosaic - 300x300mm',
+        category: 'bathroom-tiles',
+        subcategory: 'Mosaic Tiles',
+        price: 'R340 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/Mosaic Tiles/1.jpeg',
+        stock: 'In Stock',
+        description: 'Beautiful mosaic tiles with a rustic grey blend pattern. Perfect for creating feature walls or adding texture to any space.',
+        features: [
+          'Natural stone appearance',
+          'Textured surface for anti-slip properties',
+          'Easy to install with mesh backing',
+          'Uniform color blending',
+          'Suitable for wet areas'
+        ],
+        specifications: {
+          'Material': 'Glass and Stone Mosaic',
+          'Sheet Size': '300x300mm',
+          'Thickness': '8mm',
+          'Coverage': '0.09m² per sheet',
+          'Box Quantity': '10 sheets per box',
+          'Weight': '12kg per box'
+        },
+        usage: 'Perfect for bathroom walls, kitchen backsplashes, and shower areas.'
+      },
+      'product4': {
+        id: 'product4',
+        name: 'Rustico Grey Blend Mosaic - 300x300mm',
+        category: 'bathroom-tiles',
+        subcategory: 'Mosaic Tiles',
+        price: 'R340 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/Mosaic Tiles/10.jpeg',
+        stock: 'In Stock',
+        description: 'Modern mosaic tiles with a contemporary grey blend. Ideal for creating stunning visual effects in any interior space.',
+        features: [
+          'Contemporary design',
+          'Consistent color tones',
+          'Easy maintenance',
+          'Durable and long-lasting',
+          'Water-resistant'
+        ],
+        specifications: {
+          'Material': 'Porcelain Mosaic',
+          'Sheet Size': '300x300mm',
+          'Thickness': '7mm',
+          'Coverage': '0.09m² per sheet',
+          'Box Quantity': '10 sheets per box',
+          'Weight': '10kg per box'
+        },
+        usage: 'Great for feature walls, bathroom accents, and kitchen backsplashes.'
+      },
+      'product5': {
+        id: 'product5',
+        name: 'Kilimanjaro Umgazi Smoke - 420x635mm',
+        category: 'floor-tiles',
+        subcategory: 'Porcelain Tiles',
+        price: 'R259 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/Porcelain Tiles/download (2).jpeg',
+        stock: 'In Stock',
+        description: 'Elegant porcelain tiles with a smoke grey finish. These large format tiles are perfect for creating a seamless, modern look.',
+        features: [
+          'Large format for fewer grout lines',
+          'Rectified edges for perfect alignment',
+          'High density and durability',
+          'Stain and scratch resistant',
+          'Suitable for indoor and outdoor use'
+        ],
+        specifications: {
+          'Material': 'Premium Porcelain',
+          'Size': '420x635mm',
+          'Thickness': '9mm',
+          'Coverage': '0.2667m² per tile',
+          'Box Quantity': '6 tiles per box',
+          'Weight': '25kg per box'
+        },
+        usage: 'Ideal for living rooms, patios, balconies, and commercial spaces.'
+      },
+      'product6': {
+        id: 'product6',
+        name: 'Valencia Bevelled White-200x100mm',
+        category: 'kitchen-tiles',
+        subcategory: 'Ceramic Tiles',
+        price: 'R259 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/Ceramic Tiles/download (3).jpeg',
+        stock: 'In Stock',
+        description: 'Classic subway-style tiles with a beveled edge. Perfect for creating timeless kitchen backsplashes and bathroom walls.',
+        features: [
+          'Traditional subway tile design',
+          'Beveled edge for added dimension',
+          'Easy to clean glossy surface',
+          'Consistent sizing for uniform installation',
+          'Versatile for various applications'
+        ],
+        specifications: {
+          'Material': 'Ceramic',
+          'Size': '200x100mm',
+          'Thickness': '6mm',
+          'Coverage': '0.02m² per tile',
+          'Box Quantity': '50 tiles per box',
+          'Weight': '15kg per box'
+        },
+        usage: 'Perfect for kitchen backsplashes, bathroom walls, and fireplace surrounds.'
+      },
+      'product7': {
+        id: 'product7',
+        name: 'Rustico Grey Blend Mosaic-300x300mm',
+        category: 'bathroom-tiles',
+        subcategory: 'Mosaic Tiles',
+        price: 'R340 per box',
+        pricePerM2: 'R259.90 / m²',
+        image: 'img/Tiles/Mosaic Tiles/11.jpeg',
+        stock: 'In Stock',
+        description: 'Beautiful mosaic tiles with a rustic grey blend pattern. Perfect for creating feature walls or adding texture to any space.',
+        features: [
+          'Natural stone appearance',
+          'Textured surface for anti-slip properties',
+          'Easy to install with mesh backing',
+          'Uniform color blending',
+          'Suitable for wet areas'
+        ],
+        specifications: {
+          'Material': 'Glass and Stone Mosaic',
+          'Sheet Size': '300x300mm',
+          'Thickness': '8mm',
+          'Coverage': '0.09m² per sheet',
+          'Box Quantity': '10 sheets per box',
+          'Weight': '12kg per box'
+        },
+        usage: 'Perfect for bathroom walls, kitchen backsplashes, and shower areas.'
+      },
+      'product8': {
+        id: 'product8',
+        name: 'Kilimanjaro Umgazi Smoke-420x635mm',
+        category: 'floor-tiles',
+        subcategory: 'Porcelain Tiles',
+        price: 'R259 per box',
+        pricePerM2: 'R259.90/m²',
+        image: 'img/Tiles/Porcelain Tiles/download (3).jpeg',
+        stock: 'In Stock',
+        description: 'Elegant porcelain tiles with a smoke grey finish. These large format tiles are perfect for creating a seamless, modern look.',
+        features: [
+          'Large format for fewer grout lines',
+          'Rectified edges for perfect alignment',
+          'High density and durability',
+          'Stain and scratch resistant',
+          'Suitable for indoor and outdoor use'
+        ],
+        specifications: {
+          'Material': 'Premium Porcelain',
+          'Size': '420x635mm',
+          'Thickness': '9mm',
+          'Coverage': '0.2667m² per tile',
+          'Box Quantity': '6 tiles per box',
+          'Weight': '25kg per box'
+        },
+        usage: 'Ideal for living rooms, patios, balconies, and commercial spaces.'
+      },
+      'product9': {
+        id: 'product9',
+        name: 'Valencia Bevelled White-500x500mm',
+        category: 'floor-tiles',
+        subcategory: 'Ceramic Tiles',
+        price: 'R259 per box',
+        pricePerM2: 'R259.90 / m',
+        image: 'img/Tiles/Ceramic Tiles/download (4).jpeg',
+        stock: 'In Stock',
+        description: 'Premium ceramic tiles with a beautiful beveled edge design. Perfect for creating an elegant and modern look in any living space.',
+        features: [
+          'High-gloss finish for easy cleaning',
+          'Scratch and stain resistant',
+          'Suitable for indoor floor and wall applications',
+          'Low water absorption rate',
+          'Available in multiple sizes'
+        ],
+        specifications: {
+          'Material': 'Premium Ceramic',
+          'Size': '500x500mm',
+          'Thickness': '8mm',
+          'Coverage': '1.25m² per box',
+          'Box Quantity': '5 tiles per box',
+          'Weight': '16kg per box'
+        },
+        usage: 'Ideal for living rooms, bedrooms, hallways, and commercial spaces.'
+      },
+      'cement1': {
+        id: 'cement1',
+        name: 'Afrisam All Purpose Cement 20Kg',
+        category: 'tile-accessories',
+        subcategory: 'Cement & Adhesives',
+        price: 'R109.00',
+        pricePerM2: '',
+        image: 'img/Cement/download (1).jpeg',
+        stock: 'In Stock',
+        description: 'High-quality all-purpose cement suitable for various construction applications including tile installation.',
+        features: [
+          'High early and ultimate strength',
+          'Excellent workability',
+          'Good durability in various conditions',
+          'Consistent quality',
+          'Suitable for most construction applications'
+        ],
+        specifications: {
+          'Brand': 'Afrisam',
+          'Weight': '20kg',
+          'Type': 'General Purpose Cement',
+          'Setting Time': 'Initial: 45-60 mins, Final: 8-10 hours',
+          'Coverage': 'Approx. 4-5m² per bag for tile adhesive mix',
+          'Storage': 'Keep in dry conditions'
+        },
+        usage: 'For mixing tile adhesive, plastering, concrete work, and general construction.'
+      },
+      'cement2': {
+        id: 'cement2',
+        name: 'Afrisam All Purpose Cement 20Kg',
+        category: 'tile-accessories',
+        subcategory: 'Cement & Adhesives',
+        price: 'R129.99',
+        pricePerM2: '',
+        image: 'img/Cement/download (2).jpeg',
+        stock: 'In Stock',
+        description: 'High-quality all-purpose cement suitable for various construction applications including tile installation.',
+        features: [
+          'High early and ultimate strength',
+          'Excellent workability',
+          'Good durability in various conditions',
+          'Consistent quality',
+          'Suitable for most construction applications'
+        ],
+        specifications: {
+          'Brand': 'Afrisam',
+          'Weight': '20kg',
+          'Type': 'General Purpose Cement',
+          'Setting Time': 'Initial: 45-60 mins, Final: 8-10 hours',
+          'Coverage': 'Approx. 4-5m² per bag for tile adhesive mix',
+          'Storage': 'Keep in dry conditions'
+        },
+        usage: 'For mixing tile adhesive, plastering, concrete work, and general construction.'
+      },
+      'grout1': {
+        id: 'grout1',
+        name: 'Tile Magic-Tile On Tile-5kg Light Grey Grout',
+        category: 'tile-accessories',
+        subcategory: 'Cement & Adhesives',
+        price: 'R59.90',
+        pricePerM2: '',
+        image: 'img/Grout/white.jpeg',
+        stock: 'In Stock',
+        description: 'Premium tile grout specially formulated for tile-on-tile applications. Provides excellent adhesion and color consistency.',
+        features: [
+          'Mold and mildew resistant',
+          'Stain resistant formula',
+          'Color consistent throughout',
+          'Easy to apply and clean',
+          'Suitable for joints 2-6mm wide'
+        ],
+        specifications: {
+          'Brand': 'Tile Magic',
+          'Weight': '5kg',
+          'Color': 'Light Grey',
+          'Coverage': 'Approx. 10-12m² per 5kg for 300x300mm tiles',
+          'Drying Time': '20-30 minutes for initial clean',
+          'Curing Time': '24-48 hours'
+        },
+        usage: 'For grouting ceramic, porcelain, and natural stone tiles in wet and dry areas.'
+      },
+      'grout2': {
+        id: 'grout2',
+        name: 'Tile Magic-Tile On Tile-5Kg White Grout',
+        category: 'tile-accessories',
+        subcategory: 'Cement & Adhesives',
+        price: 'R59.90',
+        pricePerM2: '',
+        image: 'img/Grout/1.webp',
+        stock: 'In Stock',
+        description: 'Premium tile grout specially formulated for tile-on-tile applications. Provides excellent adhesion and color consistency.',
+        features: [
+          'Mold and mildew resistant',
+          'Stain resistant formula',
+          'Color consistent throughout',
+          'Easy to apply and clean',
+          'Suitable for joints 2-6mm wide'
+        ],
+        specifications: {
+          'Brand': 'Tile Magic',
+          'Weight': '5kg',
+          'Color': 'White',
+          'Coverage': 'Approx. 10-12m² per 5kg for 300x300mm tiles',
+          'Drying Time': '20-30 minutes for initial clean',
+          'Curing Time': '24-48 hours'
+        },
+        usage: 'For grouting ceramic, porcelain, and natural stone tiles in wet and dry areas.'
+      },
+      'tool1': {
+        id: 'tool1',
+        name: 'Falcon Tile Nipper FTTO018',
+        category: 'tile-accessories',
+        subcategory: 'Tools & Equipment',
+        price: 'R159.99',
+        pricePerM2: '',
+        image: 'img/Tools/tile cutter.webp',
+        stock: 'In Stock',
+        description: 'Professional-grade tile nipper for precise cutting and shaping of tiles. Essential for complex tile installations.',
+        features: [
+          'Carbide cutting edges for durability',
+          'Comfortable rubberized handles',
+          'Precise control for detailed work',
+          'Suitable for ceramic and porcelain tiles',
+          'Easy to use and maintain'
+        ],
+        specifications: {
+          'Brand': 'Falcon',
+          'Model': 'FTTO018',
+          'Cutting Capacity': 'Up to 10mm thick tiles',
+          'Material': 'Steel body with carbide tips',
+          'Weight': '350g',
+          'Warranty': '1 year'
+        },
+        usage: 'For cutting curves, notches, and intricate shapes in tiles during installation.'
+      },
+      'tool2': {
+        id: 'tool2',
+        name: 'Falcon Knee Pads',
+        category: 'tile-accessories',
+        subcategory: 'Tools & Equipment',
+        price: 'R149.99',
+        pricePerM2: '',
+        image: 'img/Tools/knee caps.jpeg',
+        stock: 'In Stock',
+        description: 'Comfortable and durable knee pads designed specifically for tile installers and construction professionals.',
+        features: [
+          'Gel-filled padding for maximum comfort',
+          'Adjustable straps for secure fit',
+          'Durable outer shell',
+          'Non-slip surface',
+          'Breathable material'
+        ],
+        specifications: {
+          'Brand': 'Falcon',
+          'Type': 'Professional Knee Pads',
+          'Padding': 'Gel-filled with foam',
+          'Straps': 'Adjustable hook-and-loop',
+          'Material': 'Polypropylene shell, neoprene straps',
+          'Weight': '450g per pair'
+        },
+        usage: 'Protection during tile installation, flooring work, and other kneeling tasks.'
+      },
+      'tool3': {
+        id: 'tool3',
+        name: 'Falcon Tiling FTTO0065 Plastic Floor Applicator',
+        category: 'tile-accessories',
+        subcategory: 'Tools & Equipment',
+        price: 'R29.99',
+        pricePerM2: '',
+        image: 'img/Tools/Grout Fill.webp',
+        stock: 'In Stock',
+        description: 'Professional-grade floor applicator for perfect tile installation.',
+        features: [
+          'Durable plastic construction',
+          'Easy to clean',
+          'Perfect for spreading adhesive',
+          'Comfortable grip',
+          'Long-lasting'
+        ],
+        specifications: {
+          'Brand': 'Falcon',
+          'Model': 'FTTO0065',
+          'Material': 'Plastic',
+          'Size': 'Standard',
+          'Weight': '200g',
+          'Warranty': '6 months'
+        },
+        usage: 'For applying adhesive during tile installation.'
+      },
+      'tool4': {
+        id: 'tool4',
+        name: 'Falcon Floor Trowel Steel',
+        category: 'tile-accessories',
+        subcategory: 'Tools & Equipment',
+        price: 'R79.99',
+        pricePerM2: '',
+        image: 'img/Tools/Grout fill 2.webp',
+        stock: 'In Stock',
+        description: 'Steel floor trowel for professional tile installation.',
+        features: [
+          'Stainless steel construction',
+          'Durable and rust-resistant',
+          'Perfect for spreading adhesive evenly',
+          'Comfortable wooden handle',
+          'Professional grade'
+        ],
+        specifications: {
+          'Brand': 'Falcon',
+          'Material': 'Stainless Steel',
+          'Size': 'Standard',
+          'Weight': '400g',
+          'Handle': 'Wooden',
+          'Warranty': '1 year'
+        },
+        usage: 'For applying and spreading tile adhesive.'
+      }
+    };
+
+    // Category information
+    const categoryInfo = {
+      'floor-tiles': {
+        name: 'Floor Tiles',
+        description: 'Durable and stylish floor tiles for every room in your home. Our collection includes ceramic, porcelain, and natural stone options.',
+        icon: 'ri-home-4-line',
+        color: 'bg-blue-100 text-blue-600'
+      },
+      'wall-tiles': {
+        name: 'Wall Tiles',
+        description: 'Elevate your walls with our premium collection of wall tiles. Perfect for creating feature walls and beautiful backdrops.',
+        icon: 'ri-wallpaper-line',
+        color: 'bg-purple-100 text-purple-600'
+      },
+      'bathroom-tiles': {
+        name: 'Bathroom Tiles',
+        description: 'Waterproof and elegant tiles perfect for your bathroom space. Specialized for wet areas with anti-slip properties.',
+        icon: 'ri-shower-line',
+        color: 'bg-teal-100 text-teal-600'
+      },
+      'kitchen-tiles': {
+        name: 'Kitchen Tiles',
+        description: 'Heat-resistant and easy-to-clean tiles for your kitchen space. Perfect for backsplashes and flooring.',
+        icon: 'ri-knife-line',
+        color: 'bg-orange-100 text-orange-600'
+      },
+      'outdoor-tiles': {
+        name: 'Outdoor Tiles',
+        description: 'Weather-resistant tiles designed for outdoor spaces and patios. Durable and safe for all weather conditions.',
+        icon: 'ri-home-outdoor-line',
+        color: 'bg-green-100 text-green-600'
+      },
+      'tile-accessories': {
+        name: 'Tile Accessories',
+        description: 'Essential accessories for perfect tile installation and maintenance. Everything you need for a professional finish.',
+        icon: 'ri-tools-line',
+        color: 'bg-red-100 text-red-600'
+      }
+    };
+
+    // ==================== CART FUNCTIONALITY ====================
+    let cart = [];
+    const cartKey = 'marblehall_cart';
+    let navigationHistory = [];
+
+    // Load cart from localStorage
+    function loadCart() {
+      const savedCart = localStorage.getItem(cartKey);
+      if (savedCart) {
+        try {
+          cart = JSON.parse(savedCart);
+          updateCartUI();
+        } catch (e) {
+          console.error('Error loading cart:', e);
+          cart = [];
+        }
+      }
+    }
+
+    // Save cart to localStorage
+    function saveCart() {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    // Add item to cart - UPDATED VERSION
+    function addToCart(productId, quantity = 1) {
+      const product = productDatabase[productId];
+      if (!product) {
+        alert('Product not found!');
+        return;
+      }
+      
+      // Extract numeric price from string (e.g., "R259 per box" -> 259)
+      const priceMatch = product.price.match(/R(\d+(?:\.\d+)?)/);
+      const price = priceMatch ? parseFloat(priceMatch[1]) : 0;
+      
+      // Check if item already exists in cart
+      const existingItemIndex = cart.findIndex(item => item.id === productId);
+      
+      const unit = getUnitLabel(product);
+      const productType = getProductType(product);
+      const boxQuantity = product.specifications?.['Box Quantity'] || '4';
+      const coverage = product.specifications?.['Coverage'] || '1.44m²';
+      
+      if (existingItemIndex > -1) {
+        // Update quantity
+        cart[existingItemIndex].quantity += parseInt(quantity);
+      } else {
+        // Add new item
+        cart.push({
+          id: productId,
+          name: product.name,
+          price: price,
+          quantity: parseInt(quantity),
+          image: product.image,
+          stock: product.stock,
+          priceString: product.price,
+          pricePerM2: product.pricePerM2 || '',
+          unit: unit,
+          productType: productType,
+          boxQuantity: boxQuantity,
+          coverage: coverage
+        });
+      }
+      
+      saveCart();
+      
+      // Show success message
+      const unitDisplay = quantity === 1 ? unit : unit + 's';
+      showNotification(`${quantity} ${unitDisplay} of ${product.name} added to cart!`);
+      
+      // Add cart animation
+      const cartIcon = document.querySelector('.relative button');
+      if (cartIcon) {
+        cartIcon.classList.add('cart-animation');
+        setTimeout(() => cartIcon.classList.remove('cart-animation'), 500);
+      }
+    }
+
+    // Remove item from cart
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      saveCart();
+    }
+
+    // Update item quantity in cart
+    function updateCartQuantity(productId, quantity) {
+      const itemIndex = cart.findIndex(item => item.id === productId);
+      if (itemIndex > -1) {
+        if (quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          cart[itemIndex].quantity = quantity;
+          saveCart();
+        }
+      }
+    }
+
+    // Calculate cart totals
+    function calculateCartTotals() {
+      let subtotal = 0;
+      let itemCount = 0;
+      
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+        itemCount += item.quantity;
+      });
+      
+      return {
+        subtotal: subtotal,
+        itemCount: itemCount,
+        shipping: itemCount > 0 ? 50 : 0,
+        total: itemCount > 0 ? subtotal + 50 : 0
+      };
+    }
+
+   // Update cart UI - UPDATED VERSION with quantity controls under total
+    function updateCartUI() {
+  const totals = calculateCartTotals();
+  
+  // Update cart count
+  const cartCount = document.getElementById('cart-count');
+  if (cartCount) {
+    cartCount.textContent = totals.itemCount;
+    cartCount.classList.toggle('hidden', totals.itemCount === 0);
+  }
+  
+  // Update cart summary
+  const cartSummary = document.getElementById('cart-summary');
+  if (cartSummary) {
+    const itemWord = totals.itemCount === 1 ? 'item' : 'items';
+    cartSummary.textContent = `${totals.itemCount} ${itemWord}`;
+  }
+  
+  // Update totals
+  const cartSubtotal = document.getElementById('cart-subtotal');
+  const cartTotal = document.getElementById('cart-total');
+  const cartShipping = document.getElementById('cart-shipping');
+  
+  if (cartSubtotal) cartSubtotal.textContent = formatCurrency(totals.subtotal);
+  if (cartTotal) cartTotal.textContent = formatCurrency(totals.total);
+  if (cartShipping) cartShipping.textContent = totals.shipping > 0 ? formatCurrency(totals.shipping) : 'Free';
+  
+  // Update cart items
+  const cartItemsContainer = document.getElementById('cart-items');
+  
+  if (cart.length === 0) {
+    if (cartItemsContainer) {
+      cartItemsContainer.innerHTML = `
+        <div id="empty-cart-message" class="text-center py-12">
+          <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+            <i class="ri-shopping-cart-line text-4xl text-gray-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-700 mb-2">Your cart is empty</h3>
+          <p class="text-gray-500">Add some products to get started!</p>
+        </div>
+      `;
+    }
+    return;
+  }
+  
+  // Generate cart items HTML
+  let cartHTML = '<div class="space-y-6">';
+  
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    const unitLabel = item.unit || 'item';
+    const unitDisplay = item.quantity === 1 ? unitLabel : unitLabel + 's';
+    
+    cartHTML += `
+      <div class="cart-item bg-gray-50 rounded-lg p-4 border border-gray-200">
+        <div class="flex items-start space-x-4">
+          <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+          <div class="flex-1">
+            <!-- Product Name and Info -->
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="font-semibold text-gray-900">${item.name}</h4>
+                <p class="text-sm text-gray-600 mt-1">
+                  ${item.priceString}
+                  <span class="ml-2 bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded">
+                    ${item.quantity} ${unitDisplay}
+                  </span>
+                </p>
+                ${item.productType === 'tile' ? `
+                  <p class="text-xs text-gray-500 mt-1">
+                    ${item.quantity * parseInt(item.boxQuantity || '4')} tiles total
+                  </p>
+                ` : ''}
+              </div>
+              
+              <!-- Total Price -->
+              <div class="text-right">
+                <span class="text-lg font-bold text-gray-900 block">${formatCurrency(itemTotal)}</span>
+                <button onclick="removeFromCart('${item.id}')" class="text-red-600 text-sm hover:text-red-800 mt-1">
+                  Remove
+                </button>
+              </div>
+            </div>
+            
+            <!-- Quantity Controls - NOW UNDER THE TOTAL -->
+            <div class="mt-4 pt-4 border-t border-gray-200">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-700 font-medium">Adjust quantity:</span>
+                
+                <div class="flex items-center space-x-3">
+                  <!-- Quantity Controls -->
+                  <div class="flex items-center border border-gray-300 rounded-lg bg-white">
+                    <button class="px-3 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-l-lg transition-colors" 
+                            onclick="updateCartQuantity('${item.id}', ${item.quantity - 1})">
+                      <i class="ri-subtract-line"></i>
+                    </button>
+                    <span class="px-4 py-2 min-w-12 text-center font-medium text-gray-900">${item.quantity}</span>
+                    <button class="px-3 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-r-lg transition-colors" 
+                            onclick="updateCartQuantity('${item.id}', ${item.quantity + 1})">
+                      <i class="ri-add-line"></i>
+                    </button>
+                  </div>
+                  
+                  <!-- Quick add buttons -->
+                  <div class="flex items-center space-x-2">
+                    <button class="px-3 py-1.5 text-xs bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors" 
+                            onclick="updateCartQuantity('${item.id}', ${item.quantity + 1})">
+                      +1
+                    </button>
+                    <button class="px-3 py-1.5 text-xs bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors" 
+                            onclick="updateCartQuantity('${item.id}', ${item.quantity + 5})">
+                      +5
+                    </button>
+                    <button class="px-3 py-1.5 text-xs bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors" 
+                            onclick="updateCartQuantity('${item.id}', ${item.quantity + 10})">
+                      +10
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Price breakdown -->
+              <div class="mt-3 text-sm text-gray-600">
+                <div class="flex justify-between">
+                  <span>Unit price:</span>
+                  <span>${formatCurrency(item.price)}</span>
+                </div>
+                <div class="flex justify-between mt-1">
+                  <span>Quantity:</span>
+                  <span>${item.quantity} ${unitDisplay}</span>
+                </div>
+                <div class="flex justify-between mt-1 font-medium text-gray-900">
+                  <span>Item total:</span>
+                  <span>${formatCurrency(itemTotal)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  
+  cartHTML += '</div>';
+  if (cartItemsContainer) cartItemsContainer.innerHTML = cartHTML;
+}
+
+   // Also update the updateCartQuantity function to handle edge cases better
+   function updateCartQuantity(productId, newQuantity) {
+  const itemIndex = cart.findIndex(item => item.id === productId);
+  if (itemIndex > -1) {
+    // Ensure quantity is at least 1
+    if (newQuantity <= 0) {
+      // Ask for confirmation before removing
+      const product = productDatabase[productId];
+      if (product && confirm(`Remove ${product.name} from cart?`)) {
+        removeFromCart(productId);
+      }
+    } else {
+      // Limit maximum quantity to 999
+      if (newQuantity > 999) {
+        showNotification('Maximum quantity is 999 per item');
+        newQuantity = 999;
+      }
+      
+      // Check for large quantity for tiles
+      const product = productDatabase[productId];
+      if (product) {
+        const productType = getProductType(product);
+        if (productType === 'tile' && newQuantity > 50) {
+          const totalTiles = newQuantity * (parseInt(product.specifications?.['Box Quantity'] || '4'));
+          if (!confirm(`You're updating to ${newQuantity} boxes (approximately ${totalTiles} tiles). This is a large quantity. Continue?`)) {
+            return;
+          }
+        }
+      }
+      
+      cart[itemIndex].quantity = newQuantity;
+      saveCart();
+      
+      // Show updated notification
+      if (product) {
+        const unit = getUnitLabel(product);
+        const unitDisplay = newQuantity === 1 ? unit : unit + 's';
+        showNotification(`Updated to ${newQuantity} ${unitDisplay} of ${product.name}`);
+      }
+    }
+  }
+}
+
+    // Toggle cart sidebar
+    function toggleCart() {
+      const sidebar = document.getElementById('cart-sidebar');
+      const overlay = document.getElementById('cart-overlay');
+      const body = document.body;
+      
+      if (sidebar && overlay) {
+        if (sidebar.classList.contains('translate-x-full')) {
+          sidebar.classList.remove('translate-x-full');
+          overlay.classList.remove('hidden');
+          body.style.overflow = 'hidden';
+          body.classList.add('cart-open');
+        } else {
+          sidebar.classList.add('translate-x-full');
+          overlay.classList.add('hidden');
+          body.style.overflow = 'auto';
+          body.classList.remove('cart-open');
+        }
+      }
+    }
+
+    // Format currency
+    function formatCurrency(amount) {
+      return 'R' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    // Show notification
+    function showNotification(message) {
+      // Remove existing notifications
+      const existingNotifications = document.querySelectorAll('.notification');
+      existingNotifications.forEach(notification => notification.remove());
+      
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = 'notification fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <i class="ri-checkbox-circle-fill mr-2"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove notification after 3 seconds
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateY(-20px)';
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 300);
+      }, 3000);
+    }
+
+    // Proceed to checkout
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      
+      // Calculate totals
+      const totals = calculateCartTotals();
+      
+      // Show checkout confirmation
+      const itemCount = totals.itemCount;
+      const totalAmount = formatCurrency(totals.total);
+      
+      alert(`Proceeding to checkout with ${itemCount} items. Total: ${totalAmount}`);
+      console.log('Checkout initiated with cart:', cart);
+      
+      // In a real application, you would redirect to a checkout page:
+      // window.location.href = 'checkout.html';
+    }
+
+    // ==================== PRODUCT NAVIGATION FUNCTIONS ====================
+
+    // Function to show products by category
+    function showCategoryProducts(categoryId) {
+      const category = categoryInfo[categoryId];
+      if (!category) return;
+      
+      // Add to navigation history
+      navigationHistory.push('category-' + categoryId);
+      
+      // Hide main product grid
+      document.getElementById('productGridContainer').classList.add('product-grid-hidden');
+      
+      // Show back to categories button
+      document.getElementById('backToCategoriesContainer').classList.remove('hidden');
+      document.getElementById('backButtonContainer').classList.add('hidden');
+      
+      // Set category title
+      const titleContainer = document.getElementById('categoryProductsTitle');
+      titleContainer.innerHTML = `
+        <h2>${category.name} Collection</h2>
+        <p class="text-gray-600 mt-2 max-w-2xl mx-auto">${category.description}</p>
+      `;
+      titleContainer.classList.remove('hidden');
+      
+      // Get products for this category
+      const categoryProducts = Object.values(productDatabase).filter(product => 
+        product.category === categoryId
+      );
+      
+      // Create category products HTML
+      let productsHTML = '';
+      
+      if (categoryProducts.length > 0) {
+        productsHTML = `
+          <section class="py-12">
+            <div class="container mx-auto px-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                ${categoryProducts.map(product => `
+                  <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                       onclick="showProductDetail('${product.id}')"
+                       data-product-id="${product.id}">
+                    <div class="relative h-64 overflow-hidden">
+                      <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover object-top">
+                      <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                        <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                      </div>
+                    </div>
+                    <div class="p-4">
+                      <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-semibold text-gray-900">${product.name}</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">${product.stock}</span>
+                      </div>
+                      <p class="text-gray-600 text-sm mb-3">${product.pricePerM2 || ''}</p>
+                      <div class="flex justify-between items-center">
+                        <span class="text-lg font-bold text-gray-900">${product.price}</span>
+                        <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all"
+                                onclick="event.stopPropagation(); addToCart('${product.id}', 1)">
+                          <div class="w-6 h-6 flex items-center justify-center">
+                            <i class="ri-shopping-cart-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              
+              ${categoryProducts.length === 0 ? `
+                <div class="text-center py-12">
+                  <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+                    <i class="ri-tile-line text-4xl text-gray-400"></i>
+                  </div>
+                  <h3 class="text-xl font-semibold text-gray-700 mb-2">No Products Found</h3>
+                  <p class="text-gray-500">We're currently updating this category. Please check back soon!</p>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      } else {
+        productsHTML = `
+          <section class="py-12">
+            <div class="container mx-auto px-4">
+              <div class="text-center py-12">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+                  <i class="ri-tile-line text-4xl text-gray-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">No Products Found</h3>
+                <p class="text-gray-500">We're currently updating this category. Please check back soon!</p>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+      
+      // Insert products into container
+      const container = document.getElementById('categoryProductsContainer');
+      container.innerHTML = productsHTML;
+      container.classList.remove('hidden');
+      
+      // Hide product detail
+      document.getElementById('productDetailContainer').classList.remove('product-detail-active');
+      document.getElementById('productDetailContainer').innerHTML = '';
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Function to show all categories (go back)
+    function showAllCategories() {
+      // Clear navigation history
+      navigationHistory = [];
+      
+      // Show main product grid
+      document.getElementById('productGridContainer').classList.remove('product-grid-hidden');
+      
+      // Hide back to categories button
+      document.getElementById('backToCategoriesContainer').classList.add('hidden');
+      document.getElementById('backButtonContainer').classList.add('hidden');
+      
+      // Hide category products title
+      document.getElementById('categoryProductsTitle').classList.add('hidden');
+      
+      // Hide category products container
+      document.getElementById('categoryProductsContainer').classList.add('hidden');
+      
+      // Hide product detail
+      document.getElementById('productDetailContainer').classList.remove('product-detail-active');
+      document.getElementById('productDetailContainer').innerHTML = '';
+      
+      // Scroll to categories section
+      document.getElementById('categoriesSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==================== HELPER FUNCTIONS ====================
+
+    // Helper functions for product types and units
+    function getProductType(product) {
+      if (!product || !product.subcategory) return 'other';
+      
+      const tileSubcategories = ['Ceramic Tiles', 'Porcelain Tiles', 'Marble Tiles', 'Mosaic Tiles'];
+      const cementSubcategories = ['Cement & Adhesives'];
+      const toolSubcategories = ['Tools & Equipment'];
+      
+      if (tileSubcategories.includes(product.subcategory)) {
+        return 'tile';
+      } else if (cementSubcategories.includes(product.subcategory)) {
+        return 'cement';
+      } else if (toolSubcategories.includes(product.subcategory)) {
+        return 'tool';
+      } else if (product.name.includes('Cement') || product.name.includes('Grout')) {
+        return 'cement';
+      } else if (product.name.includes('Trowel') || product.name.includes('Nipper') || product.name.includes('Knee') || product.name.includes('Applicator')) {
+        return 'tool';
+      }
+      return 'other';
+    }
+
+    function getUnitLabel(product) {
+      const productType = getProductType(product);
+      
+      switch (productType) {
+        case 'tile':
+          return 'box';
+        case 'cement':
+          return 'bag';
+        case 'tool':
+          return 'unit';
+        default:
+          return 'item';
+      }
+    }
+
+    function getQuantityQuestion(product) {
+      const productType = getProductType(product);
+      
+      switch (productType) {
+        case 'tile':
+          return 'Number of boxes:';
+        case 'cement':
+          return 'Number of bags:';
+        case 'tool':
+          return 'Quantity:';
+        default:
+          return 'Quantity:';
+      }
+    }
+
+    function getQuantityDescription(product) {
+      const productType = getProductType(product);
+      
+      switch (productType) {
+        case 'tile':
+          const boxQty = product.specifications?.['Box Quantity'] || '4';
+          const coverage = product.specifications?.['Coverage'] || '1.44m²';
+          return `Each box contains ${boxQty} tiles (${coverage})`;
+          
+        case 'cement':
+          const weight = product.specifications?.['Weight'] || '20kg';
+          return `${weight} per bag`;
+          
+        case 'tool':
+          return 'Individual unit';
+          
+        default:
+          return '';
+      }
+    }
+
+    function getProductDetailsHTML(product) {
+      const productType = getProductType(product);
+      
+      switch (productType) {
+        case 'tile':
+          const tileSize = product.specifications?.['Size'] || '600x600mm';
+          const boxQty = product.specifications?.['Box Quantity'] || '4';
+          const coverage = product.specifications?.['Coverage'] || '1.44m²';
+          const thickness = product.specifications?.['Thickness'] || '9mm';
+          const material = product.specifications?.['Material'] || 'Ceramic';
+          
+          return `
+            <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-100">
+              <h4 class="font-semibold text-blue-800 mb-2 flex items-center">
+                <i class="ri-information-line mr-2"></i>
+                Tile Information
+              </h4>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Tile Size:</span>
+                  <span class="font-medium">${tileSize}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Tiles per box:</span>
+                  <span class="font-medium">${boxQty}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Coverage per box:</span>
+                  <span class="font-medium">${coverage}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Thickness:</span>
+                  <span class="font-medium">${thickness}</span>
+                </div>
+                <div class="flex justify-between col-span-2">
+                  <span class="text-gray-700">Material:</span>
+                  <span class="font-medium">${material}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          
+        case 'cement':
+          const weight = product.specifications?.['Weight'] || '20kg';
+          const brand = product.specifications?.['Brand'] || 'Standard';
+          const coveragePerBag = product.specifications?.['Coverage'] || '4-5m²';
+          
+          return `
+            <div class="mt-4 p-4 bg-orange-50 rounded-lg border border-orange-100">
+              <h4 class="font-semibold text-orange-800 mb-2 flex items-center">
+                <i class="ri-information-line mr-2"></i>
+                Bag Information
+              </h4>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Weight:</span>
+                  <span class="font-medium">${weight}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Brand:</span>
+                  <span class="font-medium">${brand}</span>
+                </div>
+                <div class="flex justify-between col-span-2">
+                  <span class="text-gray-700">Coverage per bag:</span>
+                  <span class="font-medium">${coveragePerBag} (approx)</span>
+                </div>
+              </div>
+            </div>
+          `;
+          
+        case 'tool':
+          const brandTool = product.specifications?.['Brand'] || 'Falcon';
+          const model = product.specifications?.['Model'] || 'Standard';
+          
+          return `
+            <div class="mt-4 p-4 bg-green-50 rounded-lg border border-green-100">
+              <h4 class="font-semibold text-green-800 mb-2 flex items-center">
+                <i class="ri-information-line mr-2"></i>
+                Tool Specifications
+              </h4>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Brand:</span>
+                  <span class="font-medium">${brandTool}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Model:</span>
+                  <span class="font-medium">${model}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          
+        default:
+          return '';
+      }
+    }
+
+    // ==================== QUANTITY AND PRICE FUNCTIONS ====================
+
+    function calculateTotalPrice(priceString, quantity) {
+      const priceMatch = priceString.match(/R(\d+(?:\.\d+)?)/);
+      const price = priceMatch ? parseFloat(priceMatch[1]) : 0;
+      return 'R' + (price * quantity).toFixed(2);
+    }
+
+    function updateTotalPrice(productId) {
+      const quantityInput = document.getElementById('detail-quantity');
+      const product = productDatabase[productId];
+      
+      if (quantityInput && product) {
+        const quantity = parseInt(quantityInput.value) || 1;
+        const totalPriceElement = document.getElementById(`total-price-${productId}`);
+        if (totalPriceElement) {
+          totalPriceElement.textContent = calculateTotalPrice(product.price, quantity);
+        }
+      }
+    }
+
+    function updateDetailQuantity(change, productId) {
+      const quantityInput = document.getElementById('detail-quantity');
+      if (quantityInput) {
+        let currentValue = parseInt(quantityInput.value) || 1;
+        currentValue = Math.max(1, currentValue + change);
+        currentValue = Math.min(999, currentValue);
+        quantityInput.value = currentValue;
+        
+        // Update total price
+        updateTotalPrice(productId);
+      }
+    }
+
+    function validateDetailQuantity(productId) {
+      const quantityInput = document.getElementById('detail-quantity');
+      if (!quantityInput) return;
+      
+      let value = parseInt(quantityInput.value) || 1;
+      if (value < 1) value = 1;
+      if (value > 999) value = 999;
+      quantityInput.value = value;
+      
+      // Update total price
+      updateTotalPrice(productId);
+    }
+
+    function addToCartWithDetailQuantity(productId) {
+      const quantityInput = document.getElementById('detail-quantity');
+      const quantity = quantityInput ? parseInt(quantityInput.value) : 1;
+      
+      if (quantity < 1 || isNaN(quantity)) {
+        showNotification('Please enter a valid quantity (minimum 1)');
+        if (quantityInput) quantityInput.value = 1;
+        updateTotalPrice(productId);
+        return;
+      }
+      
+      // For large orders, show confirmation
+      const product = productDatabase[productId];
+      const productType = getProductType(product);
+      
+      if (productType === 'tile' && quantity > 20) {
+        const totalTiles = quantity * (parseInt(product.specifications?.['Box Quantity'] || '4'));
+        if (!confirm(`You're adding ${quantity} boxes (approximately ${totalTiles} tiles). This is a large order. Continue?`)) {
+          return;
+        }
+      } else if (productType === 'cement' && quantity > 10) {
+        const weight = product.specifications?.['Weight'] || '20kg';
+        if (!confirm(`You're adding ${quantity} bags of ${weight} cement. Continue?`)) {
+          return;
+        }
+      } else if (quantity > 50) {
+        if (!confirm(`You're adding ${quantity} items. This is a large quantity. Continue?`)) {
+          return;
+        }
+      }
+      
+      addToCart(productId, quantity);
+      
+      // Reset to 1 after adding to cart
+      if (quantityInput) {
+        quantityInput.value = 1;
+        updateTotalPrice(productId);
+      }
+    }
+
+    // ==================== PRODUCT DETAIL FUNCTION ====================
+
+    // Function to show product detail view
+    function showProductDetail(productId) {
+  const product = productDatabase[productId];
+  
+  if (!product) {
+    alert('Product information not found.');
+    return;
+  }
+  
+  // Add to navigation history
+  navigationHistory.push('product-' + productId);
+  
+  // Hide everything else
+  document.getElementById('productGridContainer').classList.add('product-grid-hidden');
+  document.getElementById('categoryProductsContainer').classList.add('hidden');
+  document.getElementById('categoryProductsTitle').classList.add('hidden');
+  document.getElementById('backToCategoriesContainer').classList.add('hidden');
+  
+  // Show back to products button
+  document.getElementById('backButtonContainer').classList.remove('hidden');
+  
+  // Find related products (same category)
+  const relatedProducts = Object.values(productDatabase).filter(p => 
+    p.id !== productId && p.category === product.category
+  );
+  
+  // Create related products HTML if there are any
+  let relatedProductsSection = '';
+  if (relatedProducts.length > 0) {
+    relatedProductsSection = `
+      <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-gray-900 mb-3">You Might Also Like</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Explore other products in the ${categoryInfo[product.category]?.name || product.category} category</p>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${relatedProducts.map(relatedProduct => `
+              <div class="product-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                   onclick="showProductDetail('${relatedProduct.id}')"
+                   data-product-id="${relatedProduct.id}">
+                <div class="relative h-56 overflow-hidden">
+                  <img src="${relatedProduct.image}" alt="${relatedProduct.name}" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300">
+                  <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300 quick-view-btn">
+                    <button class="bg-white text-gray-900 px-4 py-2 rounded-button font-medium text-sm hover:bg-gray-100 transition-all whitespace-nowrap">View Details</button>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-semibold text-gray-900">${relatedProduct.name}</h3>
+                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">${relatedProduct.stock}</span>
+                  </div>
+                  <p class="text-gray-600 text-sm mb-3">${relatedProduct.pricePerM2 || ''}</p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-lg font-bold text-gray-900">${relatedProduct.price}</span>
+                    <button class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all"
+                            onclick="event.stopPropagation(); addToCart('${relatedProduct.id}', 1)">
+                      <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-shopping-cart-line"></i>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+  
+  // Determine product type and create appropriate labels
+  const productType = getProductType(product);
+  const unitLabel = getUnitLabel(product);
+  const quantityQuestion = getQuantityQuestion(product);
+  const productDetails = getProductDetailsHTML(product);
+  
+  // Create product detail HTML
+  const productDetailHTML = `
+    <section class="py-12">
+      <div class="container mx-auto px-4">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-12">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8">
+            <!-- Product Images -->
+            <div>
+              <div class="mb-4">
+                <img src="${product.image}" alt="${product.name}" class="product-detail-image w-full">
+              </div>
+              <div class="flex space-x-4">
+                <div class="w-20 h-20 border-2 border-blue-500 rounded-lg overflow-hidden">
+                  <img src="${product.image}" alt="${product.name} Thumbnail" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Product Information -->
+            <div class="product-info-card">
+              <div class="mb-6">
+                <div class="flex items-center mb-3">
+                  <div class="w-10 h-10 rounded-full ${categoryInfo[product.category]?.color?.split(' ')[0] || 'bg-gray-100'} flex items-center justify-center mr-3">
+                    <i class="${categoryInfo[product.category]?.icon || 'ri-tile-line'} ${categoryInfo[product.category]?.color?.split(' ')[1] || 'text-gray-600'}"></i>
+                  </div>
+                  <span class="inline-block bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">${categoryInfo[product.category]?.name || product.category}</span>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">${product.name}</h1>
+                <div class="flex items-center mb-4">
+                  <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">${product.stock}</span>
+                </div>
+              </div>
+              
+              <div class="mb-8">
+                <div class="flex items-baseline mb-6">
+                  <span class="text-4xl font-bold text-gray-900">${product.price}</span>
+                  ${product.pricePerM2 ? `<span class="text-gray-600 ml-2">${product.pricePerM2}</span>` : ''}
+                </div>
+                <p class="text-gray-700 mb-6">${product.description}</p>
+                
+                <!-- Quantity Selection with Dynamic Label -->
+                <div class="mb-8">
+                  <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-4">
+                    <div class="flex items-center justify-between mb-4">
+                      <div>
+                        <label class="font-semibold text-lg text-gray-900 block mb-1">
+                          ${quantityQuestion}
+                        </label>
+                        <span class="text-sm text-gray-600">
+                          ${getQuantityDescription(product)}
+                        </span>
+                      </div>
+                      <div class="text-right">
+                        <span class="text-2xl font-bold text-blue-600" id="total-price-${productId}">
+                          ${calculateTotalPrice(product.price, 1)}
+                        </span>
+                        <p class="text-sm text-gray-500">Total price</p>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                      <div class="flex items-center border-2 border-blue-500 rounded-lg bg-white shadow-sm">
+                        <button class="px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-blue-50 rounded-l-lg transition-colors" 
+                                onclick="updateDetailQuantity(-1, '${productId}')">
+                          <i class="ri-subtract-line text-lg"></i>
+                        </button>
+                        <input type="number" id="detail-quantity" value="1" min="1" max="999"
+                               class="w-24 text-center border-0 focus:ring-0 text-xl font-bold text-gray-900"
+                               onchange="validateDetailQuantity('${productId}')"
+                               oninput="updateTotalPrice('${productId}')"
+                               onkeypress="if(event.key === 'Enter') addToCartWithDetailQuantity('${productId}')">
+                        <button class="px-5 py-3 text-gray-600 hover:text-gray-900 hover:bg-blue-50 rounded-r-lg transition-colors" 
+                                onclick="updateDetailQuantity(1, '${productId}')">
+                          <i class="ri-add-line text-lg"></i>
+                        </button>
+                      </div>
+                      
+                      <button class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center shadow-md flex-1 justify-center"
+                              onclick="addToCartWithDetailQuantity('${productId}')">
+                        <i class="ri-shopping-cart-line mr-3"></i>
+                        Add to Cart
+                      </button>
+                    </div>
+                    
+                    <!-- Product Specific Information -->
+                    ${productDetails}
+                  </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="space-y-4">
+                  <button class="add-to-cart-btn w-full" onclick="addToCartWithDetailQuantity('${productId}')">
+                    <i class="ri-shopping-cart-line"></i> Add to Cart
+                  </button>
+                  
+                  <div class="grid grid-cols-2 gap-4">
+                    <button class="border border-gray-300 text-gray-800 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center">
+                      <i class="ri-heart-line mr-2"></i> Save
+                    </button>
+                    <button class="border border-gray-300 text-gray-800 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center">
+                      <i class="ri-share-line mr-2"></i> Share
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Product Details Tabs -->
+          <div class="border-t border-gray-200">
+            <div class="flex border-b border-gray-200">
+              <button class="tab-button py-4 px-6 font-medium text-gray-700 border-b-2 border-blue-500 text-blue-600" onclick="switchTab('features')">
+                Features
+              </button>
+              <button class="tab-button py-4 px-6 font-medium text-gray-700 hover:text-blue-600" onclick="switchTab('specifications')">
+                Specifications
+              </button>
+              <button class="tab-button py-4 px-6 font-medium text-gray-700 hover:text-blue-600" onclick="switchTab('usage')">
+                Usage & Installation
+              </button>
+              <button class="tab-button py-4 px-6 font-medium text-gray-700 hover:text-blue-600" onclick="switchTab('coverage')">
+                Coverage Calculator
+              </button>
+            </div>
+            
+            <div class="p-8">
+              <!-- Features Tab -->
+              <div id="features-tab" class="tab-content">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Key Features</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${product.features.map(feature => `<li class="flex items-center"><i class="ri-checkbox-circle-fill text-green-500 mr-2"></i> ${feature}</li>`).join('')}
+                </ul>
+              </div>
+              
+              <!-- Specifications Tab -->
+              <div id="specifications-tab" class="tab-content hidden">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Product Specifications</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${Object.entries(product.specifications).map(([key, value]) => `
+                    <div class="border-b border-gray-100 pb-3">
+                      <span class="font-medium text-gray-700">${key}:</span>
+                      <span class="text-gray-900 ml-2">${value}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              
+              <!-- Usage Tab -->
+              <div id="usage-tab" class="tab-content hidden">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Recommended Usage</h3>
+                <p class="text-gray-700 mb-4">${product.usage}</p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <h4 class="font-semibold text-blue-800 mb-2">Installation Tips:</h4>
+                  <ul class="text-blue-700 space-y-2">
+                    <li class="flex items-start">
+                      <i class="ri-information-line mr-2 mt-1"></i>
+                      <span>Ensure surface is clean, dry, and level before installation</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="ri-information-line mr-2 mt-1"></i>
+                      <span>Use appropriate adhesive for the tile type and location</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="ri-information-line mr-2 mt-1"></i>
+                      <span>Allow proper curing time before grouting</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="ri-information-line mr-2 mt-1"></i>
+                      <span>Use tile spacers for consistent grout lines</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <!-- Coverage Calculator Tab -->
+              <div id="coverage-tab" class="tab-content hidden">
+                <h3 class="text-xl font-semibold text-gray-900 mb-6">Tile Coverage Calculator</h3>
+                <p class="text-gray-600 mb-6">Calculate exactly how many boxes you need for your project, including wastage allowance and additional materials.</p>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-100 mb-8">
+                  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                      <h4 class="font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="ri-calculator-line mr-2 text-blue-600"></i>
+                        Project Details
+                      </h4>
+                      
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="flex items-center">
+                              <i class="ri-ruler-line mr-2 text-gray-500"></i>
+                              Room Length (meters)
+                            </span>
+                          </label>
+                          <div class="relative">
+                            <input type="number" id="room-length" min="0.1" step="0.1" value="5" 
+                                   class="calculator-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <div class="absolute right-3 top-3 text-gray-500">m</div>
+                          </div>
+                          <p class="text-xs text-gray-500 mt-1">e.g., 3.5 for 3.5 meters</p>
+                        </div>
+                        
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="flex items-center">
+                              <i class="ri-ruler-line mr-2 text-gray-500"></i>
+                              Room Width (meters)
+                            </span>
+                          </label>
+                          <div class="relative">
+                            <input type="number" id="room-width" min="0.1" step="0.1" value="4" 
+                                   class="calculator-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <div class="absolute right-3 top-3 text-gray-500">m</div>
+                          </div>
+                          <p class="text-xs text-gray-500 mt-1">e.g., 2.8 for 2.8 meters</p>
+                        </div>
+                      </div>
+                      
+                      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="flex items-center">
+                              <i class="ri-tile-line mr-2 text-gray-500"></i>
+                              Tile Size
+                            </span>
+                          </label>
+                          <div class="relative">
+                            <input type="text" id="tile-size" value="${product.specifications?.['Size'] || '600x600mm'}" 
+                                   class="calculator-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                   placeholder="e.g., 600x600mm">
+                            <div class="absolute right-3 top-3 text-gray-500">mm</div>
+                          </div>
+                          <p class="text-xs text-gray-500 mt-1">Format: width x height (e.g., 300x300mm, 400x400mm)</p>
+                        </div>
+                        
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="flex items-center">
+                              <i class="ri-scissors-cut-line mr-2 text-gray-500"></i>
+                              Wastage Allowance
+                            </span>
+                          </label>
+                          <div class="grid grid-cols-3 gap-3">
+                            <button class="wastage-option px-4 py-3 border border-gray-200 rounded-lg text-center transition-all hover:border-blue-500 hover:bg-blue-50" 
+                                    onclick="selectWastage(1.05, this)">
+                              <div class="font-medium text-gray-900">5%</div>
+                              <div class="text-xs text-gray-600 mt-1">Standard</div>
+                            </button>
+                            <button class="wastage-option px-4 py-3 border border-gray-200 rounded-lg text-center transition-all hover:border-blue-500 hover:bg-blue-50 wastage-selected" 
+                                    onclick="selectWastage(1.1, this)">
+                              <div class="font-medium text-gray-900">10%</div>
+                              <div class="text-xs text-gray-600 mt-1">Recommended</div>
+                            </button>
+                            <button class="wastage-option px-4 py-3 border border-gray-200 rounded-lg text-center transition-all hover:border-blue-500 hover:bg-blue-50" 
+                                    onclick="selectWastage(1.15, this)">
+                              <div class="font-medium text-gray-900">15%</div>
+                              <div class="text-xs text-gray-600 mt-1">Complex</div>
+                            </button>
+                          </div>
+                          <input type="hidden" id="wastage" value="1.1">
+                        </div>
+                      </div>
+                      
+                      <div class="mt-6">
+                        <button onclick="calculateCoverage('${productId}')" 
+                                class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg flex items-center justify-center">
+                          <i class="ri-calculator-line mr-2"></i>
+                          Calculate Materials
+                        </button>
+                        <p class="text-xs text-gray-500 mt-2 text-center">Press Enter in any input field to calculate</p>
+                      </div>
+                    </div>
+                    
+                    <div class="lg:col-span-1">
+                      <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-semibold text-gray-900 mb-4 flex items-center">
+                          <i class="ri-information-line mr-2 text-blue-600"></i>
+                          Calculator Notes
+                        </h4>
+                        <div class="space-y-3 text-sm text-gray-600">
+                          <div class="flex items-start">
+                            <i class="ri-information-line mr-2 mt-0.5 text-blue-500"></i>
+                            <span>Cement calculation adjusts based on tile size</span>
+                          </div>
+                          <div class="flex items-start">
+                            <i class="ri-information-line mr-2 mt-0.5 text-blue-500"></i>
+                            <span>Grout amount varies with tile size and joint spacing</span>
+                          </div>
+                          <div class="flex items-start">
+                            <i class="ri-information-line mr-2 mt-0.5 text-blue-500"></i>
+                            <span>10% wastage recommended for most projects</span>
+                          </div>
+                          <div class="flex items-start">
+                            <i class="ri-information-line mr-2 mt-0.5 text-blue-500"></i>
+                            <span>Results are estimates - consult with professionals</span>
+                          </div>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                          <h5 class="font-medium text-gray-900 mb-2">Coverage Rates:</h5>
+                          <div class="space-y-2 text-xs text-gray-600">
+                            <div class="flex justify-between">
+                              <span>Cement per bag:</span>
+                              <span>3.5-5.5 m²</span>
+                            </div>
+                            <div class="flex justify-between">
+                              <span>Grout per bag:</span>
+                              <span>9-13 m²</span>
+                            </div>
+                            <div class="flex justify-between">
+                              <span>Tile box:</span>
+                              <span>${product.specifications?.['Coverage'] || '1.44 m²'}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Results Section -->
+                <div id="coverage-results" class="hidden calculator-results">
+                  <h4 class="font-semibold text-gray-900 mb-4 flex items-center">
+                    <i class="ri-file-list-line mr-2 text-green-600"></i>
+                    Calculation Results
+                  </h4>
+                  
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                      <h5 class="font-semibold text-gray-900 mb-4">Materials Required</h5>
+                      
+                      <div class="space-y-4">
+                        <!-- Main Product -->
+                        <div class="material-item p-4 bg-blue-50 rounded-lg">
+                          <div class="flex justify-between items-center">
+                            <div>
+                              <div class="font-medium text-gray-900">${product.name}</div>
+                              <div class="text-sm text-gray-600 mt-1">
+                                <span id="boxes-needed" class="font-bold text-blue-600">14 boxes</span>
+                                • <span id="total-tiles" class="text-gray-700">56 tiles</span>
+                              </div>
+                              <div id="tile-size-info" class="text-xs text-gray-500 mt-1"></div>
+                            </div>
+                            <div class="text-right">
+                              <div class="font-bold text-gray-900" id="product-cost">R3,626.00</div>
+                              <button onclick="applyCalculationToCart('${productId}')" 
+                                      class="mt-2 px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                                Add to Cart
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <!-- Cement -->
+                        <div class="material-item p-4 bg-orange-50 rounded-lg">
+                          <div class="flex justify-between items-center">
+                            <div>
+                              <div class="font-medium text-gray-900">Cement (Adhesive)</div>
+                              <div class="text-sm text-gray-600 mt-1">
+                                <span id="cement-needed" class="font-bold text-orange-600">4 bags</span>
+                                • 20kg per bag
+                              </div>
+                              <div class="text-xs text-gray-500 mt-1">Afrisam All Purpose Cement</div>
+                            </div>
+                            <div class="text-right">
+                              <div class="font-bold text-gray-900" id="cement-cost">R436.00</div>
+                              <div class="text-xs text-gray-500">R109.00 per bag</div>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <!-- Grout -->
+                        <div class="material-item p-4 bg-teal-50 rounded-lg">
+                          <div class="flex justify-between items-center">
+                            <div>
+                              <div class="font-medium text-gray-900">Tile Grout</div>
+                              <div class="text-sm text-gray-600 mt-1">
+                                <span id="grout-needed" class="font-bold text-teal-600">2 bags</span>
+                                • 5kg per bag
+                              </div>
+                              <div class="text-xs text-gray-500 mt-1">Tile Magic Grout</div>
+                            </div>
+                            <div class="text-right">
+                              <div class="font-bold text-gray-900" id="grout-cost">R119.80</div>
+                              <div class="text-xs text-gray-500">R59.90 per bag</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Total Cost -->
+                      <div class="mt-6 pt-6 border-t border-gray-200">
+                        <div class="flex justify-between items-center">
+                          <div>
+                            <div class="font-semibold text-gray-900">Total Estimated Cost</div>
+                            <div class="text-sm text-gray-600 mt-1">Including all materials</div>
+                          </div>
+                          <div class="text-right">
+                            <div class="text-2xl font-bold text-green-600" id="total-cost">R4,181.80</div>
+                            <button onclick="addAllMaterialsToCart('${productId}')" 
+                                    class="mt-3 px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all shadow-md">
+                              <i class="ri-shopping-cart-line mr-2"></i>
+                              Add All to Cart
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                      <!-- Room Summary -->
+                      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h5 class="font-semibold text-gray-900 mb-4">Project Summary</h5>
+                        <div class="space-y-3">
+                          <div class="flex justify-between">
+                            <span class="text-gray-600">Room Area:</span>
+                            <span class="font-medium" id="room-area">20.00 m²</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-gray-600">Coverage per box:</span>
+                            <span class="font-medium" id="box-coverage">1.44 m²</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-gray-600">Wastage Allowance:</span>
+                            <span class="font-medium text-orange-600" id="wastage-percentage">10% wastage</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-gray-600">Total Area Needed:</span>
+                            <span class="font-medium" id="total-area-needed">22.00 m²</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Tips -->
+                      <div class="bg-yellow-50 border border-yellow-200 p-6 rounded-xl">
+                        <h5 class="font-semibold text-yellow-800 mb-3 flex items-center">
+                          <i class="ri-lightbulb-flash-line mr-2"></i>
+                          Pro Tips
+                        </h5>
+                        <ul class="space-y-2 text-yellow-700 text-sm">
+                          <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill mr-2 mt-0.5"></i>
+                            <span>Smaller tiles need more cement and grout per m²</span>
+                          </li>
+                          <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill mr-2 mt-0.5"></i>
+                            <span>For mosaic tiles, add 20% extra cement</span>
+                          </li>
+                          <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill mr-2 mt-0.5"></i>
+                            <span>Wider grout joints require more grout material</span>
+                          </li>
+                          <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill mr-2 mt-0.5"></i>
+                            <span>Buy extra materials for unexpected repairs</span>
+                          </li>
+                        </ul>
+                      </div>
+                      
+                      <!-- Summary Message -->
+                      <div id="coverage-summary"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Related Products Section at the bottom -->
+        ${relatedProductsSection}
+      </div>
+    </section>
+  `;
+  
+  // Insert product detail HTML
+  document.getElementById('productDetailContainer').innerHTML = productDetailHTML;
+  document.getElementById('productDetailContainer').classList.add('product-detail-active');
+  
+  // Initialize coverage calculator
+  initializeCoverageCalculator(product);
+  
+  // Add event listeners for calculator
+  setTimeout(() => {
+    // Add keyboard support for calculator inputs
+    const calculatorInputs = document.querySelectorAll('#coverage-tab input');
+    calculatorInputs.forEach(input => {
+      input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          calculateCoverage(productId);
+        }
+      });
+    });
+    
+    // Set first tab as active
+    switchTab('features');
+  }, 100);
+  
+  // Scroll to top of page
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+   
+    // Function to show product grid (go back to all products)
+    function showProductGrid() {
+      // Remove current view from history
+      if (navigationHistory.length > 0) {
+        navigationHistory.pop();
+      }
+      
+      // If no history left, show main grid
+      if (navigationHistory.length === 0) {
+        showAllCategories();
+        return;
+      }
+      
+      // Get previous view from history
+      const previousView = navigationHistory[navigationHistory.length - 1];
+      
+      if (previousView.startsWith('category-')) {
+        // Go back to category view
+        const categoryId = previousView.replace('category-', '');
+        showCategoryProducts(categoryId);
+      } else if (previousView.startsWith('product-')) {
+        // Go back to previous product
+        const productId = previousView.replace('product-', '');
+        showProductDetail(productId);
+      } else {
+        // Default to main grid
+        showAllCategories();
+      }
+    }
+
+   // ==================== COVERAGE CALCULATOR FUNCTIONS ====================
+
+   function initializeCoverageCalculator(product) {
+   // Set default values based on product
+   const roomLength = document.getElementById('room-length');
+   const roomWidth = document.getElementById('room-width');
+   const tileSize = document.getElementById('tile-size');
+  
+   if (roomLength && roomWidth && tileSize) {
+    // Set sensible defaults
+    roomLength.value = '5';
+    roomWidth.value = '4';
+    
+    // Set tile size from product specs
+    const tileSizeText = product.specifications?.['Size'] || '600x600mm';
+    tileSize.value = tileSizeText;
+    
+    // Calculate initial coverage
+    calculateCoverage(product.id);
+  }
+}
+
+function calculateCoverage(productId) {
+  const product = productDatabase[productId];
+  if (!product) return;
+  
+  const lengthInput = document.getElementById('room-length');
+  const widthInput = document.getElementById('room-width');
+  const tileSizeInput = document.getElementById('tile-size');
+  const wastageSelect = document.getElementById('wastage');
+  
+  if (!lengthInput || !widthInput || !tileSizeInput || !wastageSelect) return;
+  
+  const length = parseFloat(lengthInput.value) || 0;
+  const width = parseFloat(widthInput.value) || 0;
+  const tileSizeText = tileSizeInput.value || '600x600mm';
+  const wastage = parseFloat(wastageSelect.value) || 1.05;
+  
+  // Validate inputs
+  if (length <= 0 || width <= 0) {
+    showNotification('Please enter valid room dimensions');
+    return;
+  }
+  
+  const roomArea = length * width;
+  
+  // Get product specifications
+  const coveragePerBoxText = product.specifications?.['Coverage'] || '1.44m² per box';
+  const tilesPerBox = parseInt(product.specifications?.['Box Quantity'] || '4');
+  const productTileSize = product.specifications?.['Size'] || '600x600mm';
+  
+  // Extract numeric coverage value from text (e.g., "1.44m² per box" -> 1.44)
+  const coverageMatch = coveragePerBoxText.match(/(\d+\.?\d*)/);
+  const coveragePerBox = coverageMatch ? parseFloat(coverageMatch[1]) : 1.44;
+  
+  // Calculate tile area from tile size input
+  const tileArea = calculateTileAreaFromSize(tileSizeText);
+  
+  // Calculate boxes needed with wastage
+  const totalAreaNeeded = roomArea * wastage;
+  const boxesNeeded = Math.ceil(totalAreaNeeded / coveragePerBox);
+  const totalTiles = boxesNeeded * tilesPerBox;
+  
+  // Calculate cement needed based on tile size and area
+  const cementBagsNeeded = calculateCementBagsNeeded(totalAreaNeeded, tileArea);
+  
+  // Calculate grout needed based on tile size and area
+  const groutBagsNeeded = calculateGroutBagsNeeded(totalAreaNeeded, tileArea);
+  
+  // Calculate costs
+  const productPriceMatch = product.price.match(/R(\d+(?:\.\d+)?)/);
+  const productPrice = productPriceMatch ? parseFloat(productPriceMatch[1]) : 259;
+  const totalProductCost = productPrice * boxesNeeded;
+  
+  // Cement cost (R109 per bag for standard, R129.99 for premium)
+  const cementCost = cementBagsNeeded * 109;
+  
+  // Grout cost (R59.90 per bag)
+  const groutCost = groutBagsNeeded * 59.90;
+  
+  // Total material cost
+  const totalMaterialCost = totalProductCost + cementCost + groutCost;
+  
+  // Update results
+  const roomAreaElement = document.getElementById('room-area');
+  const boxCoverageElement = document.getElementById('box-coverage');
+  const boxesNeededElement = document.getElementById('boxes-needed');
+  const totalTilesElement = document.getElementById('total-tiles');
+  const cementNeededElement = document.getElementById('cement-needed');
+  const groutNeededElement = document.getElementById('grout-needed');
+  const productCostElement = document.getElementById('product-cost');
+  const cementCostElement = document.getElementById('cement-cost');
+  const groutCostElement = document.getElementById('grout-cost');
+  const totalCostElement = document.getElementById('total-cost');
+  const wastagePercentageElement = document.getElementById('wastage-percentage');
+  const totalAreaElement = document.getElementById('total-area-needed');
+  
+  if (roomAreaElement) roomAreaElement.textContent = `${roomArea.toFixed(2)} m²`;
+  if (boxCoverageElement) boxCoverageElement.textContent = `${coveragePerBox} m²`;
+  if (boxesNeededElement) boxesNeededElement.textContent = `${boxesNeeded} boxes`;
+  if (totalTilesElement) totalTilesElement.textContent = `${totalTiles} tiles`;
+  
+  // Update new elements
+  if (cementNeededElement) cementNeededElement.textContent = `${cementBagsNeeded} bags`;
+  if (groutNeededElement) groutNeededElement.textContent = `${groutBagsNeeded} bags`;
+  if (productCostElement) productCostElement.textContent = formatCurrency(totalProductCost);
+  if (cementCostElement) cementCostElement.textContent = formatCurrency(cementCost);
+  if (groutCostElement) groutCostElement.textContent = formatCurrency(groutCost);
+  if (totalCostElement) totalCostElement.textContent = formatCurrency(totalMaterialCost);
+  if (totalAreaElement) totalAreaElement.textContent = `${totalAreaNeeded.toFixed(2)} m²`;
+  
+  // Calculate and display wastage percentage
+  const wastagePercentage = Math.round((wastage - 1) * 100);
+  if (wastagePercentageElement) wastagePercentageElement.textContent = `${wastagePercentage}% wastage`;
+  
+  // Show tile size info
+  const tileSizeInfo = document.getElementById('tile-size-info');
+  if (tileSizeInfo) {
+    const tileAreaM2 = tileArea.toFixed(4);
+    tileSizeInfo.innerHTML = `
+      <div class="mt-2 text-sm text-gray-600">
+        <span class="font-medium">Tile Size:</span> ${tileSizeText} (${tileAreaM2}m² per tile)
+      </div>
+    `;
+  }
+  
+  // Show summary message
+  const summaryElement = document.getElementById('coverage-summary');
+  if (summaryElement) {
+    summaryElement.innerHTML = `
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+        <h4 class="font-semibold text-blue-800 mb-2">Project Summary</h4>
+        <p class="text-blue-700 text-sm">
+          For a ${length}m × ${width}m room (${roomArea.toFixed(2)}m²), you'll need approximately 
+          <span class="font-bold">${boxesNeeded} boxes</span> of ${product.name}.
+        </p>
+        <p class="text-blue-700 text-sm mt-1">
+          Using ${tileSizeText} tiles with ${wastagePercentage}% wastage allowance.
+        </p>
+      </div>
+    `;
+  }
+  
+  // Update the calculator button
+  const calculateBtn = document.querySelector('[onclick="calculateCoverage(\'' + productId + '\')"]');
+  if (calculateBtn) {
+    calculateBtn.innerHTML = `
+      <i class="ri-refresh-line mr-2"></i>
+      Recalculate
+    `;
+  }
+  
+  // Show results section
+  const resultsSection = document.getElementById('coverage-results');
+  if (resultsSection) {
+    resultsSection.classList.remove('hidden');
+    
+    // Scroll to results
+    setTimeout(() => {
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+// Helper function to calculate tile area from size string
+function calculateTileAreaFromSize(tileSize) {
+  // Parse dimensions like "600x600mm" or "300x300mm" or "600mm x 600mm"
+  const match = tileSize.match(/(\d+)\s*[x×]\s*(\d+)/i);
+  if (match) {
+    const length = parseInt(match[1]);
+    const width = parseInt(match[2]);
+    
+    // Convert mm to meters and calculate area
+    const areaM2 = (length / 1000) * (width / 1000);
+    return areaM2;
+  }
+  
+  // Default to 0.36 m² for 600x600mm tiles
+  return 0.36;
+}
+
+// Calculate cement needed based on area and tile size
+function calculateCementBagsNeeded(totalArea, tileArea) {
+  // Cement coverage depends on tile size:
+  // - Small tiles (under 0.1m²): 1 bag per 3-4 m²
+  // - Medium tiles (0.1-0.3m²): 1 bag per 4-5 m²  
+  // - Large tiles (over 0.3m²): 1 bag per 5-6 m²
+  
+  let coveragePerBag;
+  
+  if (tileArea < 0.1) {
+    coveragePerBag = 3.5; // Small tiles like mosaics
+  } else if (tileArea <= 0.3) {
+    coveragePerBag = 4.5; // Medium tiles like 300x300mm, 400x400mm
+  } else {
+    coveragePerBag = 5.5; // Large tiles like 600x600mm, 800x800mm
+  }
+  
+  return Math.ceil(totalArea / coveragePerBag);
+}
+
+// Calculate grout needed based on area and tile size
+function calculateGroutBagsNeeded(totalArea, tileArea) {
+  // Grout coverage depends on tile size and joint width:
+  // - Small tiles with more joints: 1 bag per 8-10 m²
+  // - Medium tiles: 1 bag per 10-12 m²
+  // - Large tiles with fewer joints: 1 bag per 12-15 m²
+  
+  let coveragePerBag;
+  
+  if (tileArea < 0.1) {
+    coveragePerBag = 9; // Small tiles have more joints
+  } else if (tileArea <= 0.3) {
+    coveragePerBag = 11; // Medium tiles
+  } else {
+    coveragePerBag = 13; // Large tiles have fewer joints
+  }
+  
+  return Math.ceil(totalArea / coveragePerBag);
+}
+
+function applyCalculationToCart(productId) {
+  const boxesNeededElement = document.getElementById('boxes-needed');
+  const boxesNeeded = boxesNeededElement ? parseInt(boxesNeededElement.textContent) || 1 : 1;
+  const quantityInput = document.getElementById('detail-quantity');
+  
+  if (quantityInput) {
+    quantityInput.value = boxesNeeded;
+    updateTotalPrice(productId);
+    
+    // Show confirmation with details
+    const product = productDatabase[productId];
+    const cementNeeded = document.getElementById('cement-needed')?.textContent || '0 bags';
+    const groutNeeded = document.getElementById('grout-needed')?.textContent || '0 bags';
+    
+    const message = `Add ${boxesNeeded} boxes of ${product.name} to cart?\n\nAdditional materials needed:\n• ${cementNeeded} of cement\n• ${groutNeeded} of grout`;
+    
+    if (confirm(message)) {
+      addToCartWithDetailQuantity(productId);
+    }
+  }
+}
+
+function addAllMaterialsToCart(productId) {
+  const product = productDatabase[productId];
+  const boxesNeededElement = document.getElementById('boxes-needed');
+  const cementNeededElement = document.getElementById('cement-needed');
+  const groutNeededElement = document.getElementById('grout-needed');
+  
+  if (!boxesNeededElement || !cementNeededElement || !groutNeededElement) return;
+  
+  const boxesNeeded = parseInt(boxesNeededElement.textContent) || 0;
+  const cementMatch = cementNeededElement.textContent.match(/(\d+)/);
+  const cementBags = cementMatch ? parseInt(cementMatch[0]) : 0;
+  const groutMatch = groutNeededElement.textContent.match(/(\d+)/);
+  const groutBags = groutMatch ? parseInt(groutMatch[0]) : 0;
+  
+  if (boxesNeeded <= 0) {
+    showNotification('Please calculate coverage first');
+    return;
+  }
+  
+  const message = `
+    Add all materials to cart?
+    
+    • ${boxesNeeded} boxes of ${product.name}
+    • ${cementBags} bags of cement
+    • ${groutBags} bags of grout
+    
+    Total: ${boxesNeeded + cementBags + groutBags} items
+  `;
+  
+  if (!confirm(message)) return;
+  
+  // Add main product
+  addToCart(productId, boxesNeeded);
+  
+  // Find and add cement
+  const cementProducts = Object.values(productDatabase).filter(p => 
+    p.name.includes('Cement') || p.subcategory === 'Cement & Adhesives'
+  );
+  
+  if (cementProducts.length > 0 && cementBags > 0) {
+    const cementProduct = cementProducts[0]; // Use first cement product
+    addToCart(cementProduct.id, cementBags);
+  }
+  
+  // Find and add grout
+  const groutProducts = Object.values(productDatabase).filter(p => 
+    p.name.includes('Grout') || p.subcategory === 'Cement & Adhesives'
+  );
+  
+  if (groutProducts.length > 0 && groutBags > 0) {
+    const groutProduct = groutProducts[0]; // Use first grout product
+    addToCart(groutProduct.id, groutBags);
+  }
+  
+  showNotification(`Added all materials to cart!`);
+}
+
+// Wastage selection function
+function selectWastage(wastageValue, element) {
+  // Update hidden input
+  document.getElementById('wastage').value = wastageValue;
+  
+  // Remove selected class from all buttons
+  document.querySelectorAll('.wastage-option').forEach(btn => {
+    btn.classList.remove('wastage-selected', 'border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-500');
+    btn.classList.add('border-gray-200');
+  });
+  
+  // Add selected class to clicked button
+  element.classList.add('wastage-selected', 'border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-500');
+  element.classList.remove('border-gray-200');
+}
+   
+   
+    // Add the styles to the page
+    const styleElement = document.createElement('style');
+    styleElement.textContent = calculatorStyles;
+    document.head.appendChild(styleElement);
+    
+    function parseAreaFromDimensions(dimensions) {
+
+  // Parse dimensions like "600x600mm" or "300x300mm"
+  const match = dimensions.match(/(\d+)\s*x\s*(\d+)/i);
+  if (match) {
+    const length = parseInt(match[1]) / 1000; // Convert mm to meters
+    const width = parseInt(match[2]) / 1000;
+    return length * width; // Area in m²
+  }
+  return 1.44; // Default
+} 
+    
+// ==================== TAB FUNCTION ====================
+
+    function switchTab(tabName) {
+      // Hide all tab contents
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.add('hidden');
+      });
+      
+      // Remove active class from all tab buttons
+      document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('border-b-2', 'border-blue-500', 'text-blue-600');
+        button.classList.add('text-gray-700');
+      });
+      
+      // Show selected tab content
+      const tabElement = document.getElementById(`${tabName}-tab`);
+      if (tabElement) {
+        tabElement.classList.remove('hidden');
+      }
+      
+      // Add active class to selected tab button
+      const activeButton = document.querySelector(`[onclick="switchTab('${tabName}')"]`);
+      if (activeButton) {
+        activeButton.classList.add('border-b-2', 'border-blue-500', 'text-blue-600');
+        activeButton.classList.remove('text-gray-700');
+      }
+    }
+
+    // ==================== ADDITIONAL ESSENTIALS FUNCTION ====================
+
+    // Function to show more essentials
+    function showMoreEssentials() {
+      const essentialsHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <!-- Spacers -->
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6">Spacers</h3>
+            <div class="space-y-4">
+              <!-- Product 1 -->
+              <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('spacer1')"
+                   data-product-id="spacer1">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/spacers/download (7).jpeg" class="w-12 h-12 object-contain" alt="Standard Tile Spacer">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">3mm Tile Spacers</h4>
+                    <p class="text-gray-600 text-sm">Ideal for uniform spacing</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R20</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('spacer1', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <!-- Product 2 -->
+              <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('spacer2')"
+                   data-product-id="spacer2">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/spacers/download (8).jpeg" class="w-12 h-12 object-contain" alt="Heavy Duty Spacers">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">4mm Tile Spacers</h4>
+                    <p class="text-gray-600 text-sm">For large format tiles</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R24.99</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('spacer2', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <!-- Product 3 -->
+              <div class="product-card flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('spacer3')"
+                   data-product-id="spacer3">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/spacers/download (9).jpeg" class="w-12 h-12 object-contain" alt="Precision Tile Spacers">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">6mm Tile Spacers</h4>
+                    <p class="text-gray-600 text-sm">Enhanced accuracy in tile spacing</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R25.00</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('spacer3', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tile Bond -->
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6">Tile Bond</h3>
+            <div class="space-y-4">
+              <!-- Product 1 -->
+              <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('tilebond1')"
+                   data-product-id="tilebond1">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/tile bond/images (1).jpeg" class="w-12 h-12 object-contain" alt="Quick Bond Adhesive">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">Pro Grip Bonding Liquid - 1 Lt</h4>
+                    <p class="text-gray-600 text-sm">Fast setting tile bond</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R90.90</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('tilebond1', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <!-- Product 2 -->
+              <div class="product-card flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('tilebond2')"
+                   data-product-id="tilebond2">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/tile bond/images.jpeg" class="w-12 h-12 object-contain" alt="Strong Tile Bond">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">Pro Grip Bonding Liquid - 5 Lt</h4>
+                    <p class="text-gray-600 text-sm">High durability for wall and floor tiles</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R174.90</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('tilebond2', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strieps -->
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6">Strieps</h3>
+            <div class="space-y-4">
+              <!--Strieps 1 -->
+              <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('striep1')"
+                   data-product-id="striep1">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/striep/download (12).jpeg" class="w-12 h-12 object-contain" alt="Striep 1">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">Round Edge PVC Dove Grey 9mm (2.4m)</h4>
+                    <p class="text-gray-600 text-sm">Protective trim and finish</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R79.99</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('striep1', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <!-- Strieps 2 -->
+              <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('striep2')"
+                   data-product-id="striep2">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/striep/download (13).jpeg" class="w-12 h-12 object-contain" alt="Striep 1">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">Tiling Aluminium Straight Edge Trim 12mm (2.5m)</h4>
+                    <p class="text-gray-600 text-sm">Protective trim and finish</p>
+                  </div>
+                </div>
+                 <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R49.90</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('striep2', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>        
+               <!--  Strieps 3 -->
+              <div class="product-card flex items-center justify-between pb-4 border-b border-gray-100 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                   onclick="showProductDetail('striep3')"
+                   data-product-id="striep3">
+                <div class="flex items-center">
+                  <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center mr-4">
+                    <img src="img/striep/download (14).jpeg" class="w-12 h-12 object-contain" alt="Striep 1">
+                  </div>
+                  <div>
+                    <h4 class="text-gray-900 font-medium">Round Edge PVC Dove Grey 9mm (2.4m)</h4>
+                    <p class="text-gray-600 text-sm">Protective trim and finish</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-gray-900 font-semibold">R19.90</span>
+                  <button class="ml-4 bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-all" 
+                          onclick="event.stopPropagation(); addToCart('striep3', 1)">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                      <i class="ri-shopping-cart-line"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('more-essentials').innerHTML = essentialsHTML;
+      document.getElementById('more-essentials').classList.remove('hidden');
+      document.getElementById('view-all-essentials-btn').style.display = 'none';
+    }
+
+    // ==================== INITIALIZATION ====================
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load cart from localStorage
+      loadCart();
+      
+      // Add click event to "View All Products" button
+      const viewAllBtn = document.getElementById('view-all-btn');
+      if (viewAllBtn) {
+        viewAllBtn.addEventListener('click', function() {
+          const hiddenProducts = document.querySelectorAll('#additional-products-grid .product-card.hidden');
+          hiddenProducts.forEach(card => card.classList.remove('hidden'));
+          this.style.display = 'none';
+        });
+      }
+      
+      // Add click event to "View All Essentials" button
+      const viewAllEssentialsBtn = document.getElementById('view-all-essentials-btn');
+      if (viewAllEssentialsBtn) {
+        viewAllEssentialsBtn.addEventListener('click', showMoreEssentials);
+      }
+      
+      // Set first tab as active by default
+      setTimeout(() => {
+        if (document.querySelector('.tab-button')) {
+          switchTab('features');
+        }
+      }, 100);
+      
+      // Add event listeners to all "Add to Cart" buttons
+      document.querySelectorAll('.product-card button.bg-primary').forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.stopPropagation(); // Prevent triggering the card's click event
+          const productCard = this.closest('.product-card');
+          const productId = productCard.getAttribute('data-product-id');
+          addToCart(productId, 1);
+        });
+      });
+      
+      // Add keyboard event listener for Enter key in quantity input
+      document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          const activeElement = document.activeElement;
+          if (activeElement && activeElement.id === 'detail-quantity') {
+            // Find the product ID from the nearby Add to Cart button
+            const productCard = activeElement.closest('.product-info-card');
+            if (productCard) {
+              const addToCartBtn = productCard.querySelector('button[onclick*="addToCartWithDetailQuantity"]');
+              if (addToCartBtn) {
+                const onclickAttr = addToCartBtn.getAttribute('onclick');
+                const match = onclickAttr && onclickAttr.match(/'([^']+)'/);
+                if (match && match[1]) {
+                  addToCartWithDetailQuantity(match[1]);
+                }
+              }
+            }
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
